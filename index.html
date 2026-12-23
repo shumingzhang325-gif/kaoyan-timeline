@@ -859,8 +859,8 @@ button.cd:hover{border-color:var(--gold)}
 @media (max-width:599px), (max-height:500px) and (max-width:1000px){
   .tabbar button{font-size:10px;gap:2px;padding:0 1px}
   .tabbar svg{width:20px;height:20px}
-  .qz-tabs{top:var(--hh);gap:2px;padding:8px 6px}
-  .qz-tabs button{padding:0 6px;font-size:12.5px}
+  .qz-tabs{top:var(--hh);gap:1px;padding:8px 4px}
+  .qz-tabs button{padding:0 4px;font-size:12px}
   .qz-act{bottom:calc(var(--tab) + var(--sb))}
   .q-stem{font-size:17px}
 }
@@ -1052,6 +1052,10 @@ details.tpl div{white-space:pre-line;font-size:14px;color:#c3cad3;margin-top:8px
   .qz[data-sub=dir] .qz-dir,.qz[data-sub=card] .qz-side,.qz[data-sub=do] .qz-main,.qz[data-sub=subj] .qz-main,.qz[data-sub=wrong] .qz-main{display:block}
   .qz-kb{display:none}
   .qz-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.qz-grid button{height:44px;font-size:15px}
+}
+@media (max-width:599px), (max-height:500px) and (max-width:1000px){
+  .qz-tabs{gap:1px;padding:8px 4px;overflow-x:auto}
+  .qz-tabs button{flex:1 1 0;min-width:0;padding:0 2px;font-size:11.5px}
 }
 
 /* ===== v11：错题一页纸 + 快捷键帮助 ===== */
