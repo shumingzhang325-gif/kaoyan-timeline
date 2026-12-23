@@ -670,7 +670,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   .app:not([data-view=map]) header,.app:not([data-view=map]) .tl,.app:not([data-view=map]) .hint{display:none!important}
   .app:not([data-view=map]) .lcard,.app:not([data-view=map]) .rcol,.app:not([data-view=map]) .thread,.app:not([data-view=map]) .map{visibility:hidden}
   .page{position:absolute;inset:0;z-index:9;background:var(--bg);overflow:auto;scrollbar-width:thin;scrollbar-color:#2a3140 transparent}
-  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy{display:block}
+  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz{display:block}
   .app[data-view=kb] .kb{inset:14px 14px calc(14px + env(safe-area-inset-bottom)) 14px}
   /* 顶栏：控件按用途分组 */
   header{padding-bottom:12px}
@@ -765,7 +765,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   .subseg button:last-child{border-right:0}
   .subseg button.on{background:rgba(217,168,69,.14);color:var(--gold2);font-weight:600}
   .page{display:none;margin-top:var(--hh);padding-bottom:calc(var(--tab) + var(--sb) + 10px)}
-  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy{display:block}
+  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz{display:block}
   .home,.study{padding:16px 14px 24px;gap:18px}
   .hm-top h1{font-size:26px}
   .cd b{font-size:32px}
@@ -783,7 +783,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 }
 
 /* ===== 首页介绍 / 添加到桌面 / 考试日期 ===== */
-.mods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mods{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hero{position:relative;border-radius:16px;padding:26px 28px;border:1px solid #3d3322;background:radial-gradient(120% 150% at 100% 0%,rgba(217,168,69,.2),transparent 55%),linear-gradient(160deg,#171c26,#10141b)}
 .hero h2{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.3;letter-spacing:.03em;margin:8px 0 10px;text-wrap:balance}
 .hero>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#c3cad3;max-width:680px}
@@ -835,7 +835,7 @@ button.cd:hover{border-color:var(--gold)}
 .a2note>b{color:#cfd5de}
 .a2note ul{padding-left:18px;margin-top:4px}
 @media (max-width:599px), (max-height:500px) and (max-width:1000px){
-  .mods{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mod{padding:12px 10px}.mod b{font-size:15px}.mod .st{font-size:11px}
+  .mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mod{padding:12px 10px}.mod b{font-size:15px}.mod .st{font-size:11px}
   .hero{padding:20px 16px 18px}
   .hero h2{font-size:23px;padding-right:24px}
   .hero>p:not(.eyebrow){font-size:13.5px}
@@ -845,6 +845,63 @@ button.cd:hover{border-color:var(--gold)}
   .app[data-view=more] .appset .cbtn{width:100%;justify-content:flex-start}
   .mdl{align-items:flex-end;padding:0}
   .mdl-b{max-width:none;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:88vh}
+}
+/* ===== 时政 ===== */
+.sz{max-width:920px;margin:0 auto;padding:28px 28px 48px}
+.sz-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sz-top h1{font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.04em;margin-top:6px}
+.sz-top .sub{font-size:13px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
+.sz-upd{display:flex;align-items:center;gap:8px}
+.sz-badge{font-size:12px;color:var(--dim);padding:5px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--s1);font-variant-numeric:tabular-nums}
+.sz-rf{height:32px;padding:0 12px;border-radius:9px;border:1px solid #6d5422;color:var(--gold2);background:rgba(217,168,69,.1);font-size:13px}
+.sz-rf:disabled{opacity:.55}
+.sz-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+.sz-mode{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden;background:var(--s1)}
+.sz-mode button{height:36px;padding:0 14px;font-size:13px;color:var(--dim)}
+.sz-mode button.on{background:rgba(217,168,69,.14);color:var(--gold2);font-weight:600}
+.sz-q{flex:1;min-width:200px}
+.sz-q input{width:100%;height:38px;border-radius:9px;border:1px solid var(--bd);background:var(--s1);color:#fff;padding:0 12px;font-size:14px}
+.sz-q input::placeholder{color:var(--faint)}
+.sz-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sz-cats button{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);color:#cfd5de;background:var(--s1)}
+.sz-cats button.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,168,69,.12)}
+.sz-tip{font-size:12.5px;color:var(--gold2);margin:-4px 0 12px}
+.sz-list{display:grid;gap:12px}
+.szc{padding:16px 18px;border-radius:var(--r);background:var(--s1);border:1px solid var(--bd)}
+.szc-h{display:flex;align-items:center;gap:8px}
+.szc-h .sp{flex:1}
+.szd{font-size:12px;font-weight:600;color:var(--gold2);padding:3px 9px;border-radius:7px;background:rgba(217,168,69,.12);font-variant-numeric:tabular-nums;white-space:nowrap}
+.szk{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--bd);color:var(--dim)}
+.szk.k-intl{color:#8fb7ea;border-color:#2c4a66}.szk.k-tech{color:#5fd3a2;border-color:#24604a}.szk.k-talk{color:#e3b4d8;border-color:#5a3a55}
+.szf{width:34px;height:34px;border-radius:50%;font-size:18px;color:var(--faint)}
+.szf.on{color:var(--gold2)}
+.szc h3{font-size:17px;line-height:1.5;margin:10px 0 2px;text-wrap:balance}
+.szw{font-size:12px;color:var(--faint)}
+.szs{font-size:14px;line-height:1.8;color:#c3cad3;margin:8px 0 4px}
+.szc ul{padding-left:20px;margin:6px 0 0}
+.szc li{font-size:14.5px;line-height:1.9;color:#dfe3e9;margin:3px 0}
+.szc li::marker{color:var(--gold)}
+/* 重点提亮：暖金色高亮 + 底部亮线 */
+.sz .kw{font-weight:700;color:#ffe2a0;background:linear-gradient(180deg,rgba(241,199,102,.08),rgba(241,199,102,.26));border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 rgba(241,199,102,.75),0 0 10px rgba(241,199,102,.12);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sz .kw.cz{color:transparent;text-shadow:none;background:rgba(241,199,102,.16);box-shadow:inset 0 -2px 0 rgba(241,199,102,.6);cursor:pointer;user-select:none;-webkit-user-select:none}
+.sz .kw.cz.show{color:#ffe2a0;background:linear-gradient(180deg,rgba(241,199,102,.08),rgba(241,199,102,.26))}
+.szx{margin-top:10px;padding:8px 12px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.75;color:#c3cad3}
+.szx>b{font-size:11.5px;color:#f08a83;margin-right:8px;font-weight:600}
+.szm{display:flex;align-items:center;gap:6px;margin-top:12px;justify-content:flex-end}
+.szm span{font-size:12px;color:var(--faint);margin-right:auto}
+.szm button{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--bd);font-size:12.5px;color:var(--dim)}
+.szm button.on[data-m=good]{border-color:var(--ok);color:var(--ok);background:rgba(63,191,140,.12)}
+.szm button.on[data-m=again]{border-color:var(--warn);color:var(--warn);background:rgba(226,178,63,.12)}
+.sz-foot{font-size:12px;color:var(--faint);text-align:center;margin-top:18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:599px), (max-height:500px) and (max-width:1000px){
+  .sz{padding:16px 14px 28px}
+  .sz-top h1{font-size:26px}
+  .sz-bar{margin-top:14px}
+  .sz-mode{width:100%}.sz-mode button{flex:1}
+  .sz-q{min-width:100%}
+  .szc{padding:14px}
+  .szc h3{font-size:16px}
 }
 /* ===== v12：键盘光标 + 快捷键帮助 ===== */
 .kcur{outline:2px solid var(--gold2)!important;outline-offset:3px;border-radius:10px}
@@ -2716,8 +2773,8 @@ function figKey(e){
   c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)kbStep(dx<0?1:-1);},{passive:true});
 })();
-const RAIL_HTML="<nav class=\"rail\" id=\"rail\" aria-label=\"模块导航\">\n  <div class=\"rail-logo\">政</div>\n  <button data-v=\"home\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11.5 12 4l8 7.5V20h-5v-5H9v5H4z\"/></svg>今日</button>\n  <button data-v=\"map\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>时空轴</button>\n  <button data-v=\"kb\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"18\" cy=\"7\" r=\"3\"/><circle cx=\"12\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8.5 11 16M15.5 8.5 13 16M9 7h6\"/></svg>图解</button>\n  <button data-v=\"study\"><span class=\"badge\" id=\"railBadge\" data-n=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3a9 9 0 1 0 9 9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M17 3h4v4\"/></svg></span>复习</button>\n</nav>\n";
-const PAGES_HTML="    <div class=\"page\" id=\"pgHome\"><div class=\"home\" id=\"home\"></div></div>\n    <div class=\"page\" id=\"pgStudy\"><div class=\"study\" id=\"studyPg\"></div></div>\n";
+const RAIL_HTML="<nav class=\"rail\" id=\"rail\" aria-label=\"模块导航\">\n  <div class=\"rail-logo\">政</div>\n  <button data-v=\"home\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11.5 12 4l8 7.5V20h-5v-5H9v5H4z\"/></svg>今日</button>\n  <button data-v=\"map\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>时空轴</button>\n  <button data-v=\"sz\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/></svg>时政</button>\n  <button data-v=\"kb\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"18\" cy=\"7\" r=\"3\"/><circle cx=\"12\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8.5 11 16M15.5 8.5 13 16M9 7h6\"/></svg>图解</button>\n  <button data-v=\"study\"><span class=\"badge\" id=\"railBadge\" data-n=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3a9 9 0 1 0 9 9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M17 3h4v4\"/></svg></span>复习</button>\n</nav>\n";
+const PAGES_HTML="    <div class=\"page\" id=\"pgHome\"><div class=\"home\" id=\"home\"></div></div>\n    <div class=\"page\" id=\"pgStudy\"><div class=\"study\" id=\"studyPg\"></div></div>\n    <div class=\"page\" id=\"pgSz\"><div class=\"sz\" id=\"szPg\"></div></div>\n";
 /* =====================================================================
    v10：模块外壳 —— 导航、今日、复习页
    ===================================================================== */
@@ -2752,7 +2809,7 @@ function setExam(c){
   document.addEventListener('click',e=>{if(!e.target.closest('.layers'))ly.classList.remove('open');});
   const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,R=$('rail');
   const path=v=>R.querySelector(`[data-v=${v}] svg`).innerHTML;
-  $('tabbar').innerHTML=[['home','今日'],['map','时空轴'],['kb','图解']].map(([v,n])=>`<button data-v="${v}">${ic(path(v))}${n}</button>`).join('')+`<button data-v="study"><span class="badge" id="tabBadge" data-n="0">${ic(path('study'))}</span>复习</button>`;
+  $('tabbar').innerHTML=[['home','今日'],['map','时空轴'],['sz','时政'],['kb','图解']].map(([v,n])=>`<button data-v="${v}">${ic(path(v))}${n}</button>`).join('')+`<button data-v="study"><span class="badge" id="tabBadge" data-n="0">${ic(path('study'))}</span>复习</button>`;
   R.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v)setView(b.dataset.v);});
   $('subseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v);});
   $('bGear').onclick=()=>setView($('app').dataset.view==='more'?'map':'more');
@@ -2767,12 +2824,12 @@ function setView(v){
   const nav=grp==='tl'?'map':v;
   document.querySelectorAll('#tabbar button,#rail button').forEach(b=>b.classList.toggle('on',b.dataset.v===nav));
   $('subseg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('vTitle').textContent={home:'今日',kb:'图解',study:'复习',more:'设置'}[v]||'';
+  $('vTitle').textContent={home:'今日',sz:'时政',kb:'图解',study:'复习',more:'设置'}[v]||'';
   if(S.playing&&v!=='map')play(false);
   app.classList.toggle('kbon',v==='kb');
   if(v==='kb')openCard(kbCur?kbCur.id:CARDS[0].id);
   if(v==='thread'&&!S.thread)openThread(Object.keys(THREADS)[0]);
-  if(v==='home')renderHome();else if(v==='study')renderStudyPg();
+  if(v==='home')renderHome();else if(v==='study')renderStudyPg();else if(v==='sz')SZC.render();
   measure();window.scrollTo(0,0);
   if(v==='map')requestAnimationFrame(()=>{tlBuild();zooms.cn&&zooms.cn.apply(false);zooms.eu&&zooms.eu.apply(false);});
 }
@@ -2782,7 +2839,7 @@ function goItem(id){if(id[0]==='k'){setView('kb');openCard(id);}else{goEvent(id)
 function v10Refresh(){
   const n=dueList().length;$('railBadge').dataset.n=n;if($('tabBadge'))$('tabBadge').dataset.n=n;
   if($('exLbl'))$('exLbl').textContent=examLabel();
-  const v=$('app').dataset.view;if(v==='home')renderHome();else if(v==='study')renderStudyPg();
+  const v=$('app').dataset.view;if(v==='home')renderHome();else if(v==='study')renderStudyPg();else if(v==='sz')SZC.render();
 }
 /* ---- 统计 ---- */
 function mastOf(list){const c={good:0,hard:0,again:0,none:0};list.forEach(e=>{const o=MST[e.id];c[o?o.s:'none']++;});c.n=list.length;return c;}
@@ -2795,6 +2852,108 @@ const UA=navigator.userAgent,isWeChat=/MicroMessenger/i.test(UA),isAndroid=/Andr
 const isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const flag=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;};
 const IC_PHONE='<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>';
+/* =====================================================================
+   时政模块：数据来自 shizheng.json（联网时自动拉取最新，离线或 file:// 时用内置快照）
+   条目文字里用 ==重点== 标出考点，渲染为高亮；挖空背诵模式下变成点按揭示的空格
+   ===================================================================== */
+const SZ_FALLBACK={"updatedAt":"2026-12-23","items":[{"id":"sz49","date":"2026-11-19","dateLabel":"2026.11.18—19","cat":"intl","title":"亚太经合组织第三十三次领导人非正式会议","where":"深圳","summary":"会议主题“建设亚太共同体，促进共同繁荣”。","points":["讲话：《建设亚太共同体，续写“亚太奇迹”新篇章》。","推动建设==和衷共济、开放融通、开拓创新、包容发展==的亚太共同体。","中国是亚太经济合作的==倡导者、推动者、先行者==。","四根支柱：强化经贸支柱、升级联通支柱、打造创新支柱、夯实发展支柱。","会议通过领导人宣言，就亚太共同体建设提出==“深圳展望”==。"],"note":"“倡导者、推动者、先行者”是中国在亚太经济合作中的定位，不要与其他场合的三重定位混用。"},{"id":"sz32","date":"2026-11-12","dateLabel":"2026.11.12","cat":"talk","title":"纪念孙中山先生诞辰 160 周年大会","where":"北京","summary":"纪念孙中山先生诞辰 160 周年大会隆重举行。","points":["孙中山先生是==伟大的民族英雄、伟大的爱国主义者、中国民主革命的伟大先驱==。","提出民族、民权、民生的==三民主义==政治纲领，率先喊出“振兴中华”的响亮口号。","辛亥革命推翻统治中国几千年的君主专制制度，打开中国进步潮流的闸门，建立起==亚洲第一个共和制国家==。","中国共产党人是孙中山先生革命事业==最坚定的支持者、最忠诚的合作者、最忠实的继承者==。","对孙中山先生最好的纪念，就是把==强国建设、民族复兴==伟业不断推向前进。"]},{"id":"sz21","date":"2026-10-26","dateLabel":"2026.10.26—29","cat":"meet","title":"二十届五中全会审议通过全面从严治党《决定》","where":"中国共产党第二十届中央委员会第五次全体会议 · 北京","summary":"全会审议通过《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》。","points":["必须遵循的原则：坚持服务使命任务，坚持以党的政治建设为统领，坚持全面从严，坚持问题导向，坚持守正创新，坚持以上率下，坚持依规治党。","增强党性是全面从严治党的==根本性任务==；民主集中制是党的==根本组织原则和领导制度==。","全面从严治党==关键在从严治吏==；党的各级组织是全面从严治党的==主体==；正风肃纪是全面从严治党的==有力举措==。","加强党内法规制度建设是全面从严治党的==长远之策、根本之策==。","找到==“让人民来监督政府”和“自我革命”==两个跳出治乱兴衰历史周期率的答案。","三项任务更加艰巨：维护国家主权、安全、发展利益；推动改革发展、维护社会和谐稳定；保持党的先进性和纯洁性。"],"note":"通知里“制度治党、依规治党”对应“长远和根本之策”，《决定》里“加强党内法规制度建设”对应“长远之策、根本之策”，主语不同。"},{"id":"sz31","date":"2026-10-22","dateLabel":"2026.10.22","cat":"talk","title":"纪念中国工农红军长征胜利 90 周年大会","where":"北京人民大会堂","summary":"纪念中国工农红军长征胜利 90 周年大会隆重举行。","points":["长征胜利的四条原因：依靠党的正确领导、坚定的革命意志、独立自主实事求是、广大人民群众支持。","党的正确领导和==毛泽东同志核心地位的确立==，对于红军长征胜利具有==决定性意义==。","伟大长征精神彰显==忠诚的力量、真理的力量、正义的力量、团结的力量==。","“五个必须”包括加快把人民军队建成世界一流军队，始终坚持党对人民军队的绝对领导。"],"note":"四条原因讲长征为什么胜利，“五个必须”讲怎样走好新的长征路。"},{"id":"sz30","date":"2026-10-12","dateLabel":"2026.10.12—13","cat":"talk","title":"全国卫生与健康大会","where":"北京","summary":"全国卫生与健康大会在北京召开。","points":["人民健康是==民族昌盛和国家强盛的重要标志==。","==预防==是最经济最有效的健康策略。","坚持把推进==医疗、医保、医药协同发展和治理==作为医药卫生体制改革的主攻方向。","我们要建成的健康中国，是==均衡普惠、优质高效==的健康中国。","把保障人民健康融入各项政策，落实健康优先发展战略。"]},{"id":"sz48","date":"2026-09-25","dateLabel":"2026.09.25","cat":"intl","title":"向全球发展倡议 5 周年高级别对话会致贺信","where":"纽约联合国总部","summary":"全球发展倡议提出 5 周年。","points":["5 年来，全球发展倡议合作项目在==120 多个国家==落地生根、开花结果。","秉持==以人民为中心==的发展理念，推动全球发展倡议走深走实。"]},{"id":"sz47","date":"2026-09-23","dateLabel":"2026.09.23","cat":"intl","title":"对美国进行国事访问","where":"华盛顿","summary":"习近平应美国总统邀请对美国进行国事访问。","points":["为传承友谊而来，为拓展合作而来，为增进两国人民福祉而来。","三点建议：==加强沟通、真诚合作、和平共处==。","双方同意共同构建==“基于尊重、公平、对等的建设性战略稳定关系”==。"],"note":"5 月定位为“中美建设性战略稳定关系”，9 月进一步表述为“基于尊重、公平、对等的建设性战略稳定关系”。"},{"id":"sz46","date":"2026-09-12","dateLabel":"2026.09.12—13","cat":"intl","title":"金砖国家领导人第十八次会晤","where":"印度新德里","summary":"金砖国家领导人第十八次会晤举行。","points":["会晤主题：==“构建韧性、创新、合作与可持续发展”==。","第一阶段讲话：《共担时代责任 勇做先锋力量》；第二阶段讲话：《筑牢金砖合作根基 壮大全球南方力量》。","四个先锋：促进创新发展、维护和平稳定、推动文明互鉴、改革完善全球治理。","五项倡议：人工智能开源普惠、贸易投资便利化、数字产业合作、智能制造合作、科技育才。"]},{"id":"sz45","date":"2026-09-01","dateLabel":"2026.09.01","cat":"intl","title":"上海合作组织峰会","where":"比什凯克 · 成员国元首理事会第二十六次会议","summary":"2026 年是上海合作组织成立 25 周年。","points":["讲话：《推动上海合作组织实现更高质量发展》。","最宝贵的精神财富是开创性提出和始终遵循==“上海精神”==。","四点主张：坚持发展优先、坚持安全为要、坚持以人为本、坚持对话协商。","会议发表《上海合作组织二十五周年比什凯克宣言》，由==巴基斯坦==接任轮值主席国。","“上海合作组织 +”会议讲话：《共同倡导平等有序的世界多极化 实现更加公正合理的全球治理》。"]},{"id":"sz37","date":"2026-08-19","dateLabel":"2026.08.19","cat":"tech","title":"朱雀三号遥二运载火箭完成陆地回收","where":"东风商业航天创新试验区","summary":"朱雀三号重复使用遥二运载火箭发射成功，一子级完成陆地回收。","points":["我国==首次==运载火箭一子级==陆地支腿回收==。","与 7 月长征十号乙的海上网系回收一起，开创我国重复使用运载火箭==海、陆回收==。"],"note":"长征十号乙：海上网系回收；朱雀三号：陆地支腿回收。"},{"id":"sz36","date":"2026-08-06","dateLabel":"2026.08.06","cat":"tech","title":"揽月月面着陆器着陆起飞综合验证试验","where":"河北怀来 · 地外天体着陆试验场","summary":"揽月着陆器着陆起飞综合验证试验圆满完成。","points":["揽月着陆器可搭载==2 名航天员==往返月面，并可携带月球车和科学载荷。","我国==首次==进行载人航天器地外天体着陆起飞试验。","载人月球探测工程以==2030 年前==实现中国人首次登陆月球为总目标。"]},{"id":"sz20","date":"2026-07-27","dateLabel":"2026.07.27","cat":"meet","title":"“九五”普法规划（2026—2030 年）","where":"中共中央、国务院转发","summary":"转发《中央宣传部、司法部关于开展法治宣传教育的第九个五年规划（2026—2030 年）》。","points":["以推动==习近平法治思想==深入人心为首要任务。","以贯彻实施==法治宣传教育法==为抓手。","法治宣传教育是全面依法治国的==长期基础性工作==。","重点突出==宪法==宣传教育，并深入宣传党内法规。"]},{"id":"sz19","date":"2026-07-23","dateLabel":"2026.07.23","cat":"meet","title":"《关于加强新时代社会工作的意见》","where":"中共中央、国务院印发","summary":"第一份专门对社会工作作出全局性、系统性部署的中央文件。","points":["社会工作是党和国家工作的==重要组成部分==。","根本原则：坚持和加强==党对社会工作的全面领导==。","重点突破方向：==新经济组织、新社会组织、新就业群体==党建。","坚持和发展新时代==“枫桥经验”==，为基层减负赋能。","实现==高效能治理、高质量发展、高水平安全==良性互动。"]},{"id":"sz18","date":"2026-07-22","dateLabel":"2026.07.22","cat":"meet","title":"《体育强国建设“十五五”规划》","where":"经国务院同意，国家体育总局发布","summary":"首个以“体育强国”为主题的国家级专项规划。","points":["以满足人民群众日益增长的体育需求为==根本目的==，以推动体育高质量发展为==主题==。","到规划期末：人均体育场地面积达到==4 平方米==左右，经常参加体育锻炼人数比例达到==40%==左右。","体育产业总规模突破==7 万亿元==。"]},{"id":"sz29","date":"2026-07-22","dateLabel":"2026.07.22","cat":"talk","title":"对基础教育工作作出重要指示","where":"重要指示","summary":"就基础教育工作作出重要指示。","points":["党中央把基础教育作为==基础性、先导性==工作来抓。","落实==立德树人==根本任务，培养德智体美劳全面发展的社会主义建设者和接班人。","推进基础教育扩优提质，牢牢守住==教育公平==底线。"],"note":"立德树人是“根本任务”，基础教育是“基础性、先导性”工作。"},{"id":"sz44","date":"2026-07-17","dateLabel":"2026.07.17—20","cat":"intl","title":"2026 世界人工智能大会暨人工智能全球治理高级别会议","where":"上海","summary":"习近平出席开幕式并发表主旨讲话。","points":["主旨讲话：《携手构建公正合理的全球人工智能治理体系》。","大会主题：==“智能伙伴 共创未来”==。","四点意见：坚持开放共赢，驱动创新发展；强化风险意识，确保安全可控；鼓励包容并蓄，促进文明互鉴；倡导和衷共济，完善全球治理。","四大基本原则：==以人为本、智能向善、公平普惠、协同共治==。","世界人工智能合作组织总部将设在==上海==。"]},{"id":"sz28","date":"2026-07-15","dateLabel":"2026.07.15","cat":"talk","title":"在上海考察","where":"上海","summary":"习近平在上海考察城市更新和基层治理。","points":["建设==创新、宜居、美丽、韧性、文明、智慧==的现代化人民城市。","老旧小区改造是城市更新的一个重点，也是一项==民生工程==。","高质量推进城市更新是城市现代化建设的==重要抓手==；坚持问需于民、问计于民、问效于民。","社区是城市治理体系的==基本单元==，是服务群众的前沿阵地。"]},{"id":"sz17","date":"2026-07-14","dateLabel":"2026.07.14","cat":"meet","title":"《国民健康“十五五”规划》","where":"国务院印发","summary":"依据“十五五”规划纲要和《“健康中国 2030”规划纲要》制定。","points":["以推动卫生健康事业高质量发展为==主题==，以优化全方位全周期整合型健康服务体系为==主线==。","以==数智化转型、中西医协同==为牵引。","到 2030 年，人均预期寿命达到==80 岁==，健康中国建设取得决定性进展。"]},{"id":"sz16","date":"2026-07-13","dateLabel":"2026.07.13","cat":"meet","title":"《扩大消费“十五五”规划》","where":"国务院批复","summary":"消费领域的国家级专项规划。","points":["坚持==扩大内需这个战略基点==，充分发挥超大规模市场优势。","更好发挥消费对经济发展的==基础性作用==。","三大特点：突出为民惠民、突出统筹推进、突出创新引领。","围绕==“能消费、敢消费、愿消费”==三条主线部署重点任务。"]},{"id":"sz35","date":"2026-07-10","dateLabel":"2026.07.10","cat":"tech","title":"长征十号乙运载火箭首飞并回收一子级","where":"海南商业航天发射场","summary":"长征十号乙运载火箭首飞成功，一子级成功回收。","points":["我国==首次成功实施运载火箭一子级可控回收==。","==全球首次==运载火箭网系回收，采用==海上网系回收==方式。","长征十号乙成为我国首型成功实施回收的重复使用运载火箭。"]},{"id":"sz27","date":"2026-07-08","dateLabel":"2026.07.08","cat":"talk","title":"国家科学技术奖励大会、两院院士大会、中国科协第十一次全国代表大会","where":"北京","summary":"三场大会同期召开。","points":["我国正从全球科技参与者、贡献者向==开拓者、引领者==加速转变。","六项要求：增强体系化攻关能力；推动科技创新和产业创新深度融合；大力培养优秀青年科技人才；提高科技投入效能；用好科技评价指挥棒；加强科技伦理和安全治理。","人工智能以==数据、算力、算法==等为关键要素。"]},{"id":"sz15","date":"2026-07-07","dateLabel":"2026.07.07","cat":"meet","title":"《旅游强国建设“十五五”规划》","where":"国务院批复同意，文化和旅游部公布","summary":"首份冠以“旅游强国”的国家级专项规划。","points":["首次提出==“旅游普惠性”==目标。","首次==专章部署==旅游公共服务。","首次对拓展==海洋旅游==发展空间专门作出部署。"]},{"id":"sz14","date":"2026-07-05","dateLabel":"2026.07.05","cat":"meet","title":"《“十五五”碳达峰行动方案》","where":"国务院印发","summary":"部署“十五五”时期碳达峰工作。","points":["以==能源绿色低碳转型==为关键，稳步实现煤炭和石油消费达峰。","到 2030 年，单位国内生产总值二氧化碳排放比 2025 年降低==17%==，非化石能源消费占比达到==25%==。","定位：如期实现 2030 年前碳达峰目标的==路线图==，落实碳达峰碳中和综合评价考核的==施工图==，全面实施碳排放双控制度的==任务书==。"]},{"id":"sz26","date":"2026-07-01","dateLabel":"2026.07.01","cat":"talk","title":"庆祝中国共产党成立 105 周年大会","where":"北京人民大会堂","summary":"庆祝中国共产党成立 105 周年大会隆重举行。","points":["党的初心使命：==为中国人民谋幸福、为中华民族谋复兴==。","四大历史性成就：新民主主义革命；社会主义革命和建设；改革开放和社会主义现代化建设；新时代中国特色社会主义。","“五个必须”：坚持党的全面领导和党中央集中统一领导；紧紧依靠人民创造历史伟业；强化忧患意识、坚持底线思维；持续推动构建人类命运共同体；持之以恒推进全面从严治党。","“三个务必”：务必不忘初心、牢记使命；务必谦虚谨慎、艰苦奋斗；务必敢于斗争、善于斗争。"],"note":"“三个务必”与“五个必须”是两组不同的要求。"},{"id":"sz12","date":"2026-06-18","dateLabel":"2026.06.18","cat":"meet","title":"《关于学习贯彻习近平党建思想的通知》","where":"中央党的建设工作领导小组","summary":"通知对学习贯彻习近平党建思想作出部署，系统概括“十四个坚持”。","points":["重大时代课题：建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党。","习近平党建思想是习近平新时代中国特色社会主义思想的==重要组成部分==，为深入推进新时代党的建设新的伟大工程提供==根本遵循和行动指南==。","坚持党的领导是中国特色社会主义==最本质的特征==；坚持党中央集中统一领导是党的领导的==最高原则==。","坚持全面从严治党是新时代党的建设的==战略方针==；坚持以党的政治建设为统领是新时代党的建设的==根本要求==。","坚持用严明的纪律管全党治全党是全面从严治党的==治本之策==；坚持制度治党、依规治党是全面从严治党的==长远和根本之策==。","坚持落实管党治党政治责任是全面从严治党需要牢牢牵住的==“牛鼻子”==。"],"note":"“治本之策”与“根本之策”主语不同，不可互换。"},{"id":"sz13","date":"2026-06-18","dateLabel":"2026.06.18","cat":"meet","title":"《实施就业优先战略“十五五”规划》","where":"国务院印发","summary":"部署“十五五”时期实施就业优先战略。","points":["就业是==最基本的民生==。","就业领域的主要矛盾是==人力资源供需不匹配==。","以破解==结构性就业矛盾==为着力点，以==不发生规模性失业风险==为底线。","目标：促进==高质量充分就业==取得新进展。"]},{"id":"sz11","date":"2026-06-17","dateLabel":"2026.06.17","cat":"meet","title":"白皮书《构建更加公正合理的全球治理体系：中国的理念、倡议与行动》","where":"国务院新闻办公室发布","summary":"系统阐述中国关于全球治理的理念、倡议与行动。","points":["回答“构建什么样的全球治理体系、如何改革完善全球治理”的==时代命题==。","和平赤字、发展赤字、安全赤字、信任赤字==“四个赤字”==持续扩大。","全球治理倡议五大核心理念：主权平等是==逻辑起点==，国际法治是==制度基石==，多边主义是==实现路径==，以人为本是==价值指向==，行动导向是==实践品格==。","落实全球治理倡议：“四个最”——最根本的是坚定维护联合国的权威和地位。"],"note":"五个定位词必须成组记忆，不可对调。"},{"id":"sz43","date":"2026-06-08","dateLabel":"2026.06.08—09","cat":"intl","title":"对朝鲜进行国事访问","where":"平壤","summary":"习近平对朝鲜进行国事访问，这是时隔 7 年再次访朝。","points":["6 月 8 日在《劳动新闻》发表署名文章《继往开来、砥砺同行 续写中朝传统友谊崭新篇章》。","==最高层战略引领==是中朝关系的最大优势；社会主义共同理想是中朝关系的鲜明底色。","“三个不会变”：高度重视中朝传统友好的坚定立场、对朝鲜社会主义事业的坚定支持、维护共同利益和良好战略环境的坚定决心不会改变。","四点意见：以高层交往为引领，以为民造福为目标，以友谊传承为动力，以公平正义为理念。"]},{"id":"sz10","date":"2026-05-26","dateLabel":"2026.05.26","cat":"meet","title":"《加快农业农村现代化“十五五”规划》","where":"国务院印发","summary":"国家层面专门面向农业农村现代化的五年专项规划。","points":["锚定建设==农业强国==。","以推进乡村全面振兴为==总抓手==，以学习运用“千万工程”经验为==引领==，以改革创新为==根本动力==。","农业农村现代化关系中国式现代化==全局和成色==。"]},{"id":"sz34","date":"2026-05-24","dateLabel":"2026.05.24","cat":"tech","title":"神舟二十三号载人飞船发射","where":"酒泉卫星发射中心","summary":"长征二号 F 遥二十三运载火箭将神舟二十三号载人飞船送入太空。","points":["“十五五”阶段==首发载人飞行任务==。","首次实现==3.5 小时快速交会对接==与==径向对接==的组合应用。"],"note":"神舟二十一号、二十二号是 3.5 小时快速交会、前向对接；神舟二十三号是径向对接。"},{"id":"sz09","date":"2026-05-22","dateLabel":"2026.05.22","cat":"meet","title":"《城市更新“十五五”规划》","where":"国务院印发","summary":"部署“十五五”时期城市更新工作。","points":["我国城市发展正从大规模增量扩张阶段转向==存量提质增效==为主的阶段。","建设==创新、宜居、美丽、韧性、文明、智慧==的现代化人民城市。","到 2030 年，城市更新行动取得重要进展；到 2035 年，现代化人民城市==基本建成==。"],"note":"六个限定词要记全，顺序不漏项。"},{"id":"sz42","date":"2026-05-20","dateLabel":"2026.05.20","cat":"intl","title":"习近平同俄罗斯总统普京会谈","where":"北京人民大会堂","summary":"俄罗斯总统普京对中国进行国事访问，两国元首举行会谈。","points":["2026 年是中俄战略协作伙伴关系建立==30 周年==、《中俄睦邻友好合作条约》签署==25 周年==。","两国元首一致同意条约==继续延期==。","在==平等相待、相互尊重、重信守义、合作共赢==的基础上发展新时代全面战略协作伙伴关系。","条约确立==“不结盟、不对抗、不针对第三方”==原则。"]},{"id":"sz41","date":"2026-05-14","dateLabel":"2026.05.14","cat":"intl","title":"习近平同美国总统特朗普会谈","where":"北京人民大会堂","summary":"美国总统特朗普对中国进行国事访问，两国元首举行会谈。","points":["中美关系“三问”之一：两国能不能跨越==“修昔底德陷阱”==，开创大国关系新范式？","双方赞同将构建==“中美建设性战略稳定关系”==作为中美关系新定位。","“建设性战略稳定”：合作为主的积极稳定、竞争有度的良性稳定、分歧可控的常态稳定、和平可期的持久稳定。","中美经贸关系的本质是==互利共赢==，平等协商是唯一正确选择。","==台湾问题==是中美关系中最重要的问题。"]},{"id":"sz08","date":"2026-05-07","dateLabel":"2026.05.07","cat":"meet","title":"《美丽中国建设成效考核办法》","where":"中共中央办公厅、国务院办公厅印发","summary":"对美丽中国建设成效开展考核。","points":["考核对象：各省（自治区、直辖市）==党委和政府==。","四项原则：注重实绩、激励担当；目标导向、问题导向；依规依法、群众认可；==考用结合、以考促干==。","考核内容包括责任落实、年度主要目标、年度重点任务、资金使用绩效和==群众满意程度==。"]},{"id":"sz25","date":"2026-04-30","dateLabel":"2026.04.30","cat":"talk","title":"在上海出席加强基础研究座谈会","where":"上海","summary":"习近平出席加强基础研究座谈会并发表重要讲话。","points":["基础研究是整个科学体系的==源头==，是所有技术问题的==总机关==。","四大部署：优化基础研究系统布局；壮大基础研究人才队伍；逐步提高基础研究经费占比；深化基础研究国际交流合作。","“四个面向”：面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生命健康。"]},{"id":"sz24","date":"2026-04-23","dateLabel":"2026.04.23","cat":"talk","title":"就“义乌发展经验”作出重要指示","where":"重要指示","summary":"义乌小商品闯出大市场、做成大产业，形成“义乌发展经验”。","points":["“义乌发展经验”是==因地制宜发展县域经济==的成功实践。","关键在于立足自身资源禀赋，尊重==基层和群众首创精神==，改革创新、真抓实干、久久为功。","引导各地区探索走出符合各自实际的高质量发展之路。"]},{"id":"sz23","date":"2026-04-10","dateLabel":"2026.04.10","cat":"talk","title":"会见中国国民党访问团","where":"北京","summary":"习近平会见郑丽文主席率领的中国国民党访问团。","points":["两岸同胞==同属中华民族==。","共同信念：国土不可分、国家不可乱、民族不可散、文明不可断。","两大历史大势：中华民族伟大复兴的大趋势不会改变；两岸同胞走亲走近、走到一起的大潮流不会改变。","共同政治基础：坚持==“九二共识”==、反对==“台独”==。","四点意见：以正确认同促进心灵契合，以和平发展守护共同家园，以交流融合增进民生福祉，以团结奋斗实现中华民族伟大复兴。"],"note":"两岸关系和平发展的根本是坚持“九二共识”、反对“台独”；核心是认同两岸同属一个中国。"},{"id":"sz07","date":"2026-04-05","dateLabel":"2026.04.05","cat":"meet","title":"《中国（内蒙古）自由贸易试验区总体方案》","where":"国务院印发","summary":"设立中国（内蒙古）自由贸易试验区。","points":["最鲜明的战略标识是==向北开放==。","内蒙古内连八省、横跨“三北”，是==中蒙俄经济走廊==的重要节点。","三个片区：==呼和浩特==、==二连浩特==、==满洲里==。","满洲里片区：辐射东北亚和欧洲的重要窗口、中俄蒙开放合作的重要平台。"]},{"id":"sz22","date":"2026-04-01","dateLabel":"2026.04.01","cat":"talk","title":"《求是》发表《树立和践行正确政绩观》","where":"《求是》杂志","summary":"文章系统阐述树立和践行正确政绩观的要求。","points":["政绩观问题是一个==根本性问题==，关乎立党为公、执政为民。","树立和践行正确政绩观，起决定性作用的是==党性==；衡量党性强弱的根本尺子是==公、私==二字。","==为民造福是最大政绩==。","高质量发展是全面建设社会主义现代化国家的==首要任务==。","处理好稳和进、立和破、虚和实、标和本、近和远的关系。"],"note":"“四个有没有”对照检视：理想信念、根本宗旨、路线方针、实际。"},{"id":"sz40","date":"2026-03-31","dateLabel":"2026.03.31","cat":"intl","title":"中巴联合发布海湾和中东和平五点倡议","where":"博鳌亚洲论坛期间","summary":"中国和巴基斯坦联合发布《关于恢复海湾和中东地区和平稳定的五点倡议》。","points":["2026 年博鳌亚洲论坛主题：“塑造共同未来：新形势、新机遇、新合作”。","五点倡议概括为==“一停二谈三确保”==。","立即停止敌对行动，尽快开启和谈；确保非军事目标安全、航道安全、==联合国宪章的首要地位==。"]},{"id":"sz39","date":"2026-03-30","dateLabel":"2026.03.30","cat":"intl","title":"向世界数据组织成立致贺信","where":"世界数据组织成立大会 · 北京","summary":"世界数据组织在北京成立。","points":["宗旨：==弥合数据鸿沟、释放数据价值、繁荣数字经济==。","中国秉持==共商共建共享==理念，支持世界数据组织发挥作用。"]},{"id":"sz06","date":"2026-03-13","dateLabel":"2026.03.13","cat":"meet","title":"《关于加快革命老区振兴发展的意见》","where":"中共中央办公厅、国务院办公厅","summary":"对加快革命老区振兴发展作出部署。","points":["革命老区是==党和人民军队的根==。","确保革命老区人民共享改革发展成果、过上幸福生活，是推进全体人民共同富裕的==底线任务==。","以培育壮大特色优势产业为==关键抓手==，以推进新型城镇化建设为==重要突破口==。","锚定到 2035 年革命老区同全国一道==基本实现社会主义现代化==。"],"note":"“关键抓手”与“重要突破口”不要对调。"},{"id":"sz04","date":"2026-03-12","dateLabel":"2026.03.12","cat":"meet","title":"十四届全国人大四次会议批准“十五五”规划纲要","where":"第十四届全国人民代表大会第四次会议 · 北京","summary":"大会批准《中华人民共和国国民经济和社会发展第十五个五年规划纲要》。","points":["规划流程：党中央全会提出规划建议 → 国务院编制规划纲要草案 → ==全国人大审查批准==后实施。","“十五五”时期（2026—2030 年）是基本实现社会主义现代化==夯实基础、全面发力==的关键时期。"],"note":"《建议》由党的全会审议通过，《纲要》由全国人大审查批准。"},{"id":"sz05","date":"2026-03-12","dateLabel":"2026.03.12","cat":"meet","title":"2026 年全国两会通过三部法律","where":"第十四届全国人民代表大会第四次会议 · 北京","summary":"《生态环境法典》《国家发展规划法》《民族团结进步促进法》在同一天通过。","points":["《生态环境法典》：自==2026 年 8 月 15 日==起施行，是继民法典之后我国==第二部以“法典”命名的法律==。","《国家发展规划法》：自==公布之日==起施行，以法治方式保障国家发展规划的战略导向作用。","《民族团结进步促进法》：自==2026 年 7 月 1 日==起施行。"],"note":"三部法律通过日期相同，施行日期不同。"},{"id":"sz38","date":"2026-02-14","dateLabel":"2026.02.14","cat":"intl","title":"向第 39 届非洲联盟峰会致贺电","where":"贺电","summary":"习近平向非盟轮值主席和非洲联盟委员会主席致贺电。","points":["中方自==2026 年 5 月 1 日==起对==53 个==非洲建交国全面实施零关税举措。","中非开启外交关系 70 年来，双方始终风雨同舟、并肩前行。"]},{"id":"sz33","date":"2026-02-11","dateLabel":"2026.02.11","cat":"tech","title":"长征十号运载火箭低空演示验证飞行","where":"海上溅落回收","summary":"长征十号运载火箭完成低空演示验证飞行并在海上安全溅落，2 月 13 日完成一级箭体打捞回收。","points":["同一任务中，梦舟载人飞船完成==最大动压逃逸飞行试验==。","这是我国首次在海上实施运载火箭搜索回收任务。"]},{"id":"sz03","date":"2026-02-03","dateLabel":"2026.02.03","cat":"meet","title":"2026 年中央一号文件发布","where":"《中共中央 国务院关于锚定农业农村现代化 扎实推进乡村全面振兴的意见》","summary":"这是“十五五”时期的首个中央一号文件，为“三农”工作定调定向。","points":["==锚定农业农村现代化==，扎实推进乡村全面振兴。","以推进==乡村全面振兴==为总抓手，以学习运用==“千万工程”==经验为引领，以改革创新为根本动力。","守牢==国家粮食安全==底线，持续巩固拓展脱贫攻坚成果。","六部分：提升农业综合生产能力和质量效益；实施常态化精准帮扶；促进农民稳定增收；推进宜居宜业和美乡村；强化体制机制创新；加强党对“三农”工作的全面领导。"]},{"id":"sz02","date":"2026-01-20","dateLabel":"2026.01.20","cat":"meet","title":"省部级主要领导干部专题研讨班开班式","where":"学习贯彻党的二十届四中全会精神专题研讨班 · 北京","summary":"围绕学习贯彻党的二十届四中全会精神，对制定实施“十五五”规划作出部署。","points":["制定和实施五年规划，是我们党治国理政==一条重要经验==，是中国特色社会主义制度==一个重要政治优势==。","“四个有利于”：有利于实现党的领导，有利于集中力量办大事，有利于前瞻性把握战略问题，有利于保持事业连续性。","长期实践积累的经验：坚持党中央集中统一领导，坚持从实际出发，坚持全国一盘棋，坚持发扬民主、集思广益，坚持规划法定原则等。","学习贯彻全会精神要做到==全面、深刻、准确==。","建设现代化产业体系、实现产业体系整体跃升，是“十五五”时期的==重要战略任务==。","坚持以国内大循环为主体，让==内需成为经济发展的主动力==；把==改善民生==作为促进社会发展的重点。"],"note":"答题时用讲话原句，不要把“首要原则”“根本保证”之类的概括当作原话。"},{"id":"sz01","date":"2025-10-20","dateLabel":"2025.10.20—23","cat":"meet","title":"二十届四中全会审议通过“十五五”规划《建议》","where":"中国共产党第二十届中央委员会第四次全体会议 · 北京","summary":"全会审议通过《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》，明确“十五五”时期经济社会发展的指导思想、必须遵循的原则和主要目标。","points":["指导思想：坚持以经济建设为==中心==，以推动高质量发展为==主题==，以改革创新为==根本动力==，以满足人民日益增长的美好生活需要为==根本目的==，以全面从严治党为==根本保障==。","必须遵循的原则：坚持党的全面领导，坚持人民至上，坚持高质量发展，坚持全面深化改革，坚持有效市场和有为政府相结合，坚持统筹发展和安全。","主要目标之一：==高质量发展取得显著成效==，科技自立自强水平大幅提高。","在此基础上再奋斗五年，到二〇三五年==基本实现社会主义现代化==。","建设强大国内市场：坚持==扩大内需这个战略基点==，坚持惠民生和促消费、投资于物和投资于人紧密结合。","建设现代化产业体系：坚持把发展经济的着力点放在==实体经济==上，坚持==智能化、绿色化、融合化==方向，保持制造业合理比重。"],"note":"中心、主题、根本动力、根本目的、根本保障五组定位不可对调；制定“十五五”规划《建议》的是四中全会，五中全会研究的是全面从严治党。"}]};
+const SZC=(()=>{
+  const CATS={talk:'重要讲话',meet:'会议政策',tech:'科技成就',intl:'国际外交'};
+  const ORDER=['talk','meet','tech','intl'];
+  let data=null,src='';
+  const ui={cat:'',q:'',cloze:flag('kySzCloze')==='1',fav:false,busy:false};
+  let fav=new Set(),mst={};
+  try{fav=new Set(JSON.parse(localStorage.getItem('kySzFav')||'[]'));}catch(e){}
+  try{mst=JSON.parse(localStorage.getItem('kySzMst')||'{}')||{};}catch(e){}
+  const saveFav=()=>{try{localStorage.setItem('kySzFav',JSON.stringify([...fav]));}catch(e){}};
+  const saveMst=()=>{try{localStorage.setItem('kySzMst',JSON.stringify(mst));}catch(e){}};
+  const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const plain=t=>String(t||'').replace(/==/g,'');
+  // ==重点== → 高亮；挖空模式下先藏起来，点一下揭示
+  const hl=t=>esc(t).replace(/==(.+?)==/g,(m,k)=>ui.cloze?`<b class="kw cz" tabindex="0" role="button" aria-label="点击揭示考点">${k}</b>`:`<b class="kw">${k}</b>`);
+  function valid(d){
+    if(!d||!Array.isArray(d.items))return null;
+    const items=d.items.filter(x=>x&&x.id&&x.title&&Array.isArray(x.points)).map(x=>({...x,cat:CATS[x.cat]?x.cat:'meet',date:String(x.date||''),points:x.points.map(String)}));
+    if(!items.length)return null;
+    items.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+    return {updatedAt:/^\d{4}-\d\d-\d\d$/.test(d.updatedAt||'')?d.updatedAt:'',items};
+  }
+  const sig=d=>d?d.updatedAt+'|'+d.items.length+'|'+d.items.map(x=>x.id).join(','):'';
+  function use(d,from){const v=valid(d);if(!v)return false;data=v;src=from;return true;}
+  // 启动：先用上次缓存或内置快照立刻渲染，再联网拉取最新
+  (function boot(){
+    let cached=null;try{cached=JSON.parse(localStorage.getItem('kySzData')||'null');}catch(e){}
+    if(!(cached&&valid(cached)&&use(cached,'cache')))use(SZ_FALLBACK,'fallback');
+  })();
+  async function load(manual){
+    if(ui.busy)return;ui.busy=true;if(manual)render();
+    const before=sig(data);
+    try{
+      const ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl&&setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch('shizheng.json',{cache:'no-cache',signal:ctl?ctl.signal:undefined});if(tm)clearTimeout(tm);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();if(!use(j,'net'))throw new Error('bad data');
+      try{localStorage.setItem('kySzData',JSON.stringify(j));}catch(e){}
+      if(manual)toast(sig(data)!==before?'已更新至最新热点':'已是最新时政');
+    }catch(e){
+      if(manual)toast(src==='net'?'暂时无法连接，显示的是上次获取的时政':'当前离线，显示的是内置时政');
+    }
+    ui.busy=false;render();homeIfShown();
+  }
+  function homeIfShown(){if($('app').dataset.view==='home')renderHome();}
+  const stats=()=>{const n=data?data.items.length:0,k=data?data.items.filter(x=>mst[x.id]==='good').length:0;return {n,good:k,fav:data?data.items.filter(x=>fav.has(x.id)).length:0,updatedAt:data?data.updatedAt:''};};
+  function visible(){
+    const q=ui.q.trim().toLowerCase();
+    return data.items.filter(x=>(!ui.cat||x.cat===ui.cat)&&(!ui.fav||fav.has(x.id))&&(!q||[x.title,x.where,x.summary,x.note,x.dateLabel,...x.points].map(plain).join(' ').toLowerCase().includes(q)));
+  }
+  function card(x){
+    const on=fav.has(x.id),m=mst[x.id];
+    return `<article class="szc" data-id="${esc(x.id)}">
+      <div class="szc-h"><span class="szd">${esc(x.dateLabel||x.date)}</span><span class="szk k-${x.cat}">${CATS[x.cat]}</span><span class="sp"></span>
+        <button class="szf${on?' on':''}" data-fav="${esc(x.id)}" aria-pressed="${on}" aria-label="${on?'取消收藏':'收藏'}">${on?'★':'☆'}</button></div>
+      <h3>${hl(x.title)}</h3>${x.where?`<p class="szw">${esc(x.where)}</p>`:''}
+      ${x.summary?`<p class="szs">${hl(x.summary)}</p>`:''}
+      <ul>${x.points.map(p=>`<li>${hl(p)}</li>`).join('')}</ul>
+      ${x.note?`<p class="szx"><b>易混</b>${hl(x.note)}</p>`:''}
+      <div class="szm" role="group" aria-label="掌握情况"><span>掌握情况</span>
+        <button data-m="again" class="${m==='again'?'on':''}">待复习</button><button data-m="good" class="${m==='good'?'on':''}">已掌握</button></div>
+    </article>`;
+  }
+  function render(){
+    const box=$('szPg');if(!box||!data)return;
+    const st=stats(),list=visible();
+    const keep=document.activeElement&&document.activeElement.id==='szQ';
+    box.innerHTML=`
+     <div class="sz-top"><div><p class="eyebrow">2026 年国内外时政 · 面向考研</p><h1>时政</h1>
+       <p class="sub">共 ${st.n} 条 · 已掌握 ${st.good} · 收藏 ${st.fav}</p></div>
+       <div class="sz-upd"><span class="sz-badge" id="szUpd">最后更新：${esc(st.updatedAt||'—')}</span>
+         <button class="sz-rf" id="szRefresh" ${ui.busy?'disabled':''}>${ui.busy?'刷新中…':'刷新热点'}</button></div></div>
+     <div class="sz-bar">
+       <div class="seg sz-mode" role="group" aria-label="显示模式"><button data-mode="hl" class="${ui.cloze?'':'on'}">高亮模式</button><button data-mode="cz" class="${ui.cloze?'on':''}">挖空背诵模式</button></div>
+       <label class="sz-q"><span class="vh">搜索时政</span><input id="szQ" type="search" placeholder="搜索关键词，如 十五五、亚太" value="${esc(ui.q)}" autocomplete="off"></label>
+     </div>
+     <div class="sz-cats" role="group" aria-label="分类"><button data-cat="" class="${ui.cat?'':'on'}">全部</button>${ORDER.map(c=>`<button data-cat="${c}" class="${ui.cat===c?'on':''}">${CATS[c]}</button>`).join('')}<button data-cat="fav" class="${ui.fav?'on':''}">★ 收藏</button></div>
+     ${ui.cloze?'<p class="sz-tip">挖空背诵：考点已遮住，先回忆，再点空格处揭示。</p>':''}
+     <div class="sz-list" id="szList">${list.length?list.map(card).join(''):'<p class="empty">没有符合条件的时政条目。</p>'}</div>
+     <p class="sz-foot">内容依据公开发布的官方信息整理，考试引用以官方原文为准。</p>`;
+    if(keep){const q=$('szQ');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
+  }
+  function bind(){
+    const box=$('szPg');
+    box.addEventListener('click',e=>{
+      const cz=e.target.closest('.kw.cz');if(cz){cz.classList.toggle('show');return;}
+      const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(fav.has(id))fav.delete(id);else fav.add(id);saveFav();render();return;}
+      const m=e.target.closest('[data-m]');if(m){const id=m.closest('.szc').dataset.id;if(mst[id]===m.dataset.m)delete mst[id];else mst[id]=m.dataset.m;saveMst();render();homeIfShown();return;}
+      const md=e.target.closest('[data-mode]');if(md){ui.cloze=md.dataset.mode==='cz';flag('kySzCloze',ui.cloze?'1':'0');render();return;}
+      const c=e.target.closest('[data-cat]');if(c){if(c.dataset.cat==='fav')ui.fav=!ui.fav;else{ui.cat=c.dataset.cat;}render();return;}
+      if(e.target.closest('#szRefresh'))load(true);
+    });
+    box.addEventListener('keydown',e=>{const cz=e.target.closest&&e.target.closest('.kw.cz');if(cz&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cz.classList.toggle('show');}});
+    box.addEventListener('input',e=>{if(e.target.id==='szQ'){ui.q=e.target.value;render();}});
+  }
+  function open(id){ui.cat='';ui.q='';ui.fav=false;render();const el=id&&$('szList').querySelector(`[data-id="${id}"]`);if(el)el.scrollIntoView({block:'start'});}
+  return {render,bind,load,stats,open,revealAll(){$('szList').querySelectorAll('.kw.cz').forEach(b=>b.classList.add('show'));}};
+})();
 function renderHome(){
   const days=Math.ceil((EXAM-Date.now())/DAY),due=dueList(),all=mastOf([...EVENTS,...CARDS]);
   const d=new Date(),wk='日一二三四五六'[d.getDay()];
@@ -2806,8 +2965,11 @@ function renderHome(){
   todo.push(`<button data-act="map"><span class="n">${S.cur?String(S.cur.y).slice(2):'轴'}</span><span><b>接着看时空轴</b><small>上次看到：${S.cur?S.cur.y+' 年 '+S.cur.title:'1840 年'}</small></span><span class="go">回到地图 ›</span></button>`);
   todo.push(`<button data-act="card" data-id="${nextCard.id}"><span class="n">图</span><span><b>看一张动画图解</b><small>${nextCard.t}</small></span><span class="go">看动画 ›</span></button>`);
   todo.push(`<button data-act="thread"><span class="n">${nTh}</span><span><b>专题线索</b><small>把分散的考点串成一张表，对比着记</small></span><span class="go">看专题 ›</span></button>`);
+  const sz=SZC.stats();
+  todo.push(`<button data-act="sz"><span class="n">政</span><span><b>背一组时政热点</b><small>${sz.n} 条 2026 年时政，考点已高亮，可切到挖空背诵${sz.updatedAt?' · 更新于 '+sz.updatedAt:''}</small></span><span class="go">去背时政 ›</span></button>`);
   const svg=v=>`<svg viewBox="0 0 24 24">${$('rail').querySelector(`[data-v=${v}] svg`).innerHTML}</svg>`;
   const mods=[['map','时空轴','地图 + 时间轴看懂 1840—2025 的脉络，专题线索把考点串成线。',`${EVENTS.length} 个事件 · ${nTh} 条专题`,(ev.n-ev.none)/ev.n],
+    ['sz','时政','2026 年国内外时政按会议、讲话、科技、外交分类，高频考点高亮，可挖空背诵，联网自动更新。',`${sz.n} 条 · 已掌握 ${sz.good}`,sz.n?sz.good/sz.n:0],
     ['kb','图解','马原、政经用动画讲清：资本循环、剩余价值、有机构成，可动手算。',`${CARDS.length} 张图解 · 已自测 ${kc.n-kc.none}`,(kc.n-kc.none)/kc.n],
     ['study','复习','间隔复习计划：到期提醒、薄弱点、收藏都在这里。',`到期 ${due.length} · 已掌握 ${all.good}`,all.good/all.n]];
   const cats=['史纲','毛中特','马原','时政'].map(c=>[c,mastOf(EVENTS.filter(e=>e.cats[0]===c))]).concat([['图解',kc]]);
@@ -2816,9 +2978,9 @@ function renderHome(){
      <button class="hero-x" data-act="hero-off" aria-label="关闭介绍">✕</button>
      <p class="eyebrow">考研政治 · 可视化学习</p>
      <h2>把 1840—2025 的考点，<br>装进一张会动的地图</h2>
-     <p>${EVENTS.length} 个史纲、毛中特核心考点事件落在地图上，疆域变化和进军路线随时间轴播放；${nTh} 条专题线索把同类考点串成表；${CARDS.length} 张动画图解把马原、政经讲透。每个知识点都能挖空自测，按记忆曲线自动安排复习。</p>
-     <div class="hero-f"><span><b>${EVENTS.length}</b>考点事件</span><span><b>${nTh}</b>专题线索</span><span><b>${CARDS.length}</b>动画图解</span><span><b>离线</b>断网可用</span></div>
-     <div class="srow"><button class="pbtn pri" data-act="tour">▶ 从 1840 年开始播放</button><button class="pbtn" data-go="kb">看动画图解</button></div>
+     <p>${EVENTS.length} 个史纲、毛中特核心考点事件落在地图上，疆域变化和进军路线随时间轴播放；${nTh} 条专题线索把同类考点串成表；${CARDS.length} 张动画图解把马原、政经讲透；时政板块收录 2026 年热点，考点高亮、联网自动更新。每个知识点都能挖空自测，按记忆曲线自动安排复习。</p>
+     <div class="hero-f"><span><b>${EVENTS.length}</b>考点事件</span><span><b>${nTh}</b>专题线索</span><span><b>${CARDS.length}</b>动画图解</span><span><b>${sz.n}</b>时政热点</span><span><b>离线</b>断网可用</span></div>
+     <div class="srow"><button class="pbtn pri" data-act="tour">▶ 从 1840 年开始播放</button><button class="pbtn" data-go="kb">看动画图解</button><button class="pbtn" data-go="sz">看时政热点</button></div>
    </section>`:'';
   const tip=matchMedia('(pointer:coarse)').matches&&!isStandalone()&&!flag('kyTipOff')?`<div class="a2tip" role="note">${IC_PHONE}<span><b>${isWeChat?'正在微信里打开':'添加到手机桌面'}</b><small>${isWeChat?'微信里无法添加到桌面：点右上角 ··· 选“在浏览器打开”':'像 App 一样全屏打开，断网也能复习'}</small></span><button class="a2go" data-act="a2hs">怎么添加</button><button class="a2x" data-act="tip-off" aria-label="不再提示">✕</button></div>`:'';
   const cd=days>0?`<b>${days}</b><span>天后初试<br>${examLabel()} 考政治 <u>修改</u></span>`:`<b>0</b><span>${EXAM_CFG.d===EXAM_DEF.d?'初试已开始':'考试时间已到'}<br>点这里设置下一次考试日期</span>`;
@@ -2826,7 +2988,7 @@ function renderHome(){
    <div class="hm-top"><div><p class="eyebrow">考研 · 思想政治理论</p><h1>今天学什么</h1><p class="sub">${d.getMonth()+1} 月 ${d.getDate()} 日 周${wk} · 已自测 ${all.n-all.none} / ${all.n} 个知识点</p></div>
      <button class="cd" data-act="exam" title="点击修改考试日期" aria-label="考试倒计时，点击修改考试日期">${cd}</button></div>
    <section><div class="sec-h"><h2>今日待办</h2><span>从上往下做</span></div><div class="todo" id="hmTodo">${todo.join('')}</div></section>
-   <section><div class="sec-h"><h2>三个模块</h2><span>看懂 → 记住 → 复习</span></div><div class="mods">${mods.map(([v,n,p,s,r])=>`<button class="mod" data-go="${v}">${svg(v)}<b>${n}</b><p>${p}</p><span class="st">${s}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:var(--gold)"></i></div></button>`).join('')}</div></section>
+   <section><div class="sec-h"><h2>四个模块</h2><span>看懂 → 记住 → 复习</span></div><div class="mods">${mods.map(([v,n,p,s,r])=>`<button class="mod" data-go="${v}">${svg(v)}<b>${n}</b><p>${p}</p><span class="st">${s}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:var(--gold)"></i></div></button>`).join('')}</div></section>
    <div class="two">
     <section class="panel"><div class="sec-h"><h2>掌握度</h2><span>来自你的自评</span></div>
       ${cats.map(([n,c])=>`<div class="mrow"><span>${n}</span>${mbar(c)}<em>${c.good} / ${c.n} 记住</em></div>`).join('')}
@@ -2849,9 +3011,10 @@ function renderStudyPg(){
    </div>
    <div class="two">
     <section class="panel"><div class="sec-h"><h2>收藏的事件</h2><span>${fv.length} 个</span></div><div class="ilist">${fv.length?fv.map(e=>itemRow(e.id,'')).join(''):'<p class="empty">在时空轴右上角点 ☆ 收藏事件。</p>'}</div></section>
-    <section class="panel"><div class="sec-h"><h2>掌握概览</h2><span>时空轴 + 图解</span></div>
+    <section class="panel"><div class="sec-h"><h2>掌握概览</h2><span>时空轴 + 图解 + 时政</span></div>
       <div class="mrow"><span>时空轴</span>${mbar(ev)}<em>${ev.good} / ${ev.n} 记住</em></div>
       <div class="mrow"><span>图解</span>${mbar(kc)}<em>${kc.good} / ${kc.n} 记住</em></div>
+      <div class="mrow"><span>时政</span><div class="bar"><i style="width:${SZC.stats().n?SZC.stats().good/SZC.stats().n*100:0}%;background:var(--ok)"></i></div><em>${SZC.stats().good} / ${SZC.stats().n} 掌握</em></div>
       <div class="mleg"><span><i style="background:var(--ok)"></i>记住</span><span><i style="background:var(--warn)"></i>模糊</span><span><i style="background:var(--bad)"></i>忘了</span></div>
       <p class="empty">自测记录和收藏只保存在这台设备上，不会上传。</p></section>
    </div>`;
@@ -2863,6 +3026,7 @@ function pgAct(e){
   if(!a)return;const k=a.dataset.act;
   if(k==='review')$('bReview').click();else if(k==='new'){if(!isMobile())setView('map');$('bNew').click();if(isMobile())setView('card');}
   else if(k==='map')setView('map');
+  else if(k==='sz')setView('sz');
   else if(k==='card'){setView('kb');openCard(a.dataset.id);}
   else if(k==='thread'){setView(isMobile()?'thread':'map');openThread(S.thread||Object.keys(THREADS)[0]);}
   else if(k==='tour'){flag('kyHeroOff','1');setView('map');setYear(byId.e1840.t,true);play(true);}
@@ -2939,8 +3103,8 @@ function init(){
   setYear(byId[hid]?byId[hid].t:byId.e1840.t,true);
   $('thSel').innerHTML='<option value="">专题线索 ▾</option>'+Object.entries(THREADS).map(([k,T])=>`<option value="${k}">${T.t}</option>`).join('');
   if(hid.startsWith('th-')&&THREADS[hid.slice(3)])openThread(hid.slice(3));
-  setView(byId[hid]||hid.startsWith('th-')?'map':['kb','study'].includes(hid)?hid:'home');
-  v10Refresh();
+  setView(byId[hid]||hid.startsWith('th-')?'map':['kb','study','sz'].includes(hid)?hid:'home');
+  v10Refresh();SZC.bind();SZC.load();
   const base='https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/';
   loadScript(base+'china.js',9000).then(()=>{
     if(!GEO.china)throw 'nodata';
@@ -2966,7 +3130,7 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
    v12：全局键盘层 —— 每个模块都能只用键盘操作（按 ? 看当前页面的快捷键）
    ===================================================================== */
 (()=>{
-  const VIEWS=['home','map','kb','study'],VN={home:'今日',map:'时空轴',kb:'图解',study:'复习'};
+  const VIEWS=['home','map','sz','kb','study'],VN={home:'今日',map:'时空轴',sz:'时政',kb:'图解',study:'复习'};
   const vis=el=>!!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
   /* ---- 光标：在列表型页面里用 ↑↓ 移动、Enter 执行 ---- */
   const curs={};
@@ -2991,8 +3155,9 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
   /* ---- 帮助 ---- */
   const K=k=>k.split(' ').map(x=>x==='/'?'<i>或</i>':`<b>${x}</b>`).join(' ');
   const HELP={
-    global:[['Shift+1…4','切换模块：今日 / 时空轴 / 图解 / 复习'],['[ ]','上一个 / 下一个模块'],['?','打开或关闭本帮助'],['Esc','关闭弹窗 / 返回上一层']],
+    global:[['Shift+1…5','切换模块：今日 / 时空轴 / 时政 / 图解 / 复习'],['[ ]','上一个 / 下一个模块'],['?','打开或关闭本帮助'],['Esc','关闭弹窗 / 返回上一层']],
     home:[['↑ ↓','在待办和模块之间移动'],['Enter','打开选中的那一项']],
+    sz:[['↑ ↓','上下滚动'],['/','聚焦搜索框'],['T','切换高亮 / 挖空背诵模式'],['Enter / 空格','挖空模式下揭示选中的考点'],['Esc','清空搜索']],
     study:[['↑ ↓','在条目之间移动'],['Enter','打开选中的事件 / 图解'],['R','开始复习（今天到期的）'],['N','学一个新事件']],
     map:[['空格','播放 / 暂停'],['← →','年份微调'],[', .','上一个 / 下一个事件（也可用 PageUp / PageDown）'],['T','开关自测（挖空 + 自评）'],['1 2 3','自测时：忘了 / 模糊 / 记住'],['Enter','自测时：揭示下一个挖空'],['L','下一条专题线索（Shift+L 上一条，Esc 关闭）'],['G','切换分类：史纲 / 毛中特 / 马原 / 时政 / 全部'],['F','收藏当前事件'],['+ − 0','地图放大 / 缩小 / 复位'],['H','隐藏 / 显示边栏'],['P','课堂模式（→ 逐条揭示，Esc 退出）']],
     kb:[['← →','上一张 / 下一张图解'],['↑ ↓','上下滚动'],['空格','重播动画'],['T','开关自测'],['1 2 3','自测时：忘了 / 模糊 / 记住'],['Enter','自测时：揭示下一个挖空'],['A–E','货币职能小测：选职能（N 换一题）'],['Esc','回到时空轴']],
@@ -3025,7 +3190,7 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
     if(k==='?'||k==='？'){stop(e);help(true);return;}
     if(S.present)return;
     // 全局：Shift+1…5 / [ ]
-    if(e.shiftKey&&/^Digit[1-4]$/.test(e.code)){stop(e);go(VIEWS[+e.code.slice(5)-1]);return;}
+    if(e.shiftKey&&/^Digit[1-5]$/.test(e.code)){stop(e);go(VIEWS[+e.code.slice(5)-1]);return;}
     if(k==='['||k===']'||k==='【'||k==='】'){stop(e);const i=VIEWS.indexOf(curView());go(VIEWS[(i+(k===']'||k==='】'?1:VIEWS.length-1))%VIEWS.length]);return;}
     const c=ctx(),v=curView();
     /* 今日 / 复习 */
@@ -3035,6 +3200,16 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
       if(k==='Enter'||k===' '){stop(e);const it=list(c);press(getCur(c,it)||it[0]);return;}
       if(c==='study'&&kl==='r'){stop(e);$('studyPg').querySelector('[data-act=review]').click();return;}
       if(c==='study'&&kl==='n'){stop(e);$('studyPg').querySelector('[data-act=new]').click();return;}
+      return;
+    }
+    /* 时政 */
+    if(v==='sz'){
+      const q=$('szQ');
+      if(k==='/'&&q){stop(e);q.focus();return;}
+      if(k==='Escape'&&q&&q.value){stop(e);q.value='';q.dispatchEvent(new Event('input'));return;}
+      if(kl==='t'){stop(e);$('szPg').querySelector(`[data-mode=${$('szPg').querySelector('[data-mode=cz]').classList.contains('on')?'hl':'cz'}]`).click();return;}
+      if(k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp'){stop(e);const big=/Page/.test(k),d=(k==='ArrowDown'||k==='PageDown'?1:-1)*(big?innerHeight*0.85:120);
+        ($('pgSz').scrollHeight>$('pgSz').clientHeight+1?$('pgSz'):document.scrollingElement).scrollBy({top:d,behavior:e.repeat?'auto':'smooth'});return;}
       return;
     }
     /* 图解 */
