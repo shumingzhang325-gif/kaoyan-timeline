@@ -561,7 +561,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13p
 }
 @media (max-width:599px), (max-height:500px) and (max-width:1000px){
   .kb,.app.kbon .kb{display:none!important}
-  .app[data-view=kb] .kb{display:block!important;position:static;margin:calc(var(--hh) + 10px) 10px calc(var(--tab) + 20px + var(--sb));border-radius:12px;overflow:visible}
+  .app[data-view=kb] .kb{display:block!important;position:static;margin:calc(var(--hh) + 10px) 10px calc(var(--tab) + 28px + var(--sb));border-radius:12px;overflow:visible}
   .kb-l{border-right:0;border-bottom:1px solid var(--line)}
   .kb-lh button{display:none}
   .kb-list{display:flex;gap:6px;overflow-x:auto;padding:8px;flex-wrap:nowrap}
@@ -1169,6 +1169,55 @@ summary.kcur{border-radius:9px}
 .khb .dim{font-size:11.5px;color:var(--faint);margin-top:12px}
 .rail-kb{margin-top:auto}
 @media (pointer:coarse) and (max-width:599px){.rail-kb{display:none}}
+
+/* ===== v24：手机布局 —— 底栏不挡选项，首页先看到今日学习，图解翻牌在窄屏上保持可读 ===== */
+@media (max-width:599px), (max-height:500px) and (max-width:1000px){
+  :root{--tab:58px}
+  .tabbar{height:calc(var(--tab) + var(--sb))}
+  .tabbar button{font-size:11.5px;gap:3px;min-height:44px;padding:5px 1px 3px;line-height:1.15}
+  .tabbar svg{width:22px;height:22px}
+  .page{padding-bottom:calc(var(--tab) + var(--sb) + 18px)}
+  #pgQuiz{padding-bottom:calc(var(--tab) + var(--sb) + 96px)}
+  .home,.study{gap:12px;padding:12px 12px 18px}
+  .home>.hm-top{order:1}
+  .home>section{order:2}
+  .home>.two{order:3}
+  .home>.a2tip{order:4}
+  .home>.hero{order:5}
+  .home>.hm-foot{order:6}
+  .a2tip{padding:8px 10px;gap:8px}
+  .a2tip b{font-size:13px}
+  .a2tip small{font-size:11.5px}
+  .a2go,.a2x{min-height:36px}
+  .hero{padding:14px 14px 12px}
+  .hero h2{font-size:20px;margin:4px 0 8px}
+  .hero>p:not(.eyebrow),.hero-f{display:none}
+  .hm-top h1{font-size:24px}
+  .todo button,.mod,.pbtn,.dbtn,.q-opt{min-height:44px}
+  .qz-tabs{position:sticky;top:var(--hh);z-index:16;padding:6px;gap:2px}
+  .qz-tabs button{height:40px;font-size:12px;padding:0 3px}
+  .qz-dir,.qz-side,.qz-main{padding:10px 12px 10px}
+  .qz-head{align-items:center;gap:8px}
+  .qz-ttl h2{font-size:17px}
+  .qz-tools{flex-wrap:wrap}
+  .qz-tools select,.qz-tools button{height:40px}
+  .qz-prog{margin:8px auto 8px}
+  .q-meta{margin:6px 0}
+  .q-stem{font-size:16px;line-height:1.65;margin-bottom:10px}
+  .q-opt{padding:12px}
+  .qz-act{position:fixed;left:0;right:0;bottom:calc(var(--tab) + var(--sb));z-index:24;margin:0;padding:8px 12px;background:rgba(11,13,18,.96);border-top:1px solid var(--bd);backdrop-filter:blur(10px)}
+  .qz-act button{height:44px}
+  .pairs{grid-template-columns:1fr 1fr;gap:8px}
+  .pc{min-height:112px;perspective:none}
+  .pc span{position:relative;inset:auto;min-height:112px;transform:none!important;-webkit-transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible;transition:none;font-size:13.5px;line-height:1.5;padding:10px 11px}
+  .pf::after{font-size:11px}
+  .pb{display:none;transform:none}
+  .pc.flip .pf{display:none}
+  .pc.flip .pb{display:flex}
+  .kb-list button{min-height:40px}
+  .szm button,.szf{min-height:36px}
+  .szf{width:40px;height:40px}
+}
 
 </style>
 </head>
@@ -3025,7 +3074,7 @@ function figKey(e){
 const RAIL_HTML="<nav class=\"rail\" id=\"rail\" aria-label=\"模块导航\">\n  <div class=\"rail-logo\">政</div>\n  <button data-v=\"home\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11.5 12 4l8 7.5V20h-5v-5H9v5H4z\"/></svg>今日</button>\n  <button data-v=\"map\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>时空轴</button>\n  <button data-v=\"quiz\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5z\"/><path d=\"m8.5 9 1.5 1.5L13 8M8.5 15l1.5 1.5 3-2.5M15.5 9.5H17M15.5 15.5H17\"/></svg>刷题</button>\n  <button data-v=\"sz\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/></svg>时政</button>\n  <button data-v=\"kb\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"18\" cy=\"7\" r=\"3\"/><circle cx=\"12\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8.5 11 16M15.5 8.5 13 16M9 7h6\"/></svg>图解</button>\n  <button data-v=\"study\"><span class=\"badge\" id=\"railBadge\" data-n=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3a9 9 0 1 0 9 9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M17 3h4v4\"/></svg></span>复习</button>\n</nav>\n";
 const PAGES_HTML="    <div class=\"page\" id=\"pgHome\"><div class=\"home\" id=\"home\"></div></div>\n    <div class=\"page\" id=\"pgStudy\"><div class=\"study\" id=\"studyPg\"></div></div>\n    <div class=\"page\" id=\"pgSz\"><div class=\"sz\" id=\"szPg\"></div></div>\n    <div class=\"page\" id=\"pgQuiz\">\n      <div class=\"qz\" id=\"qz\" data-sub=\"do\">\n        <div class=\"qz-tabs\" id=\"qzTabs\">\n          <button data-s=\"dir\">目录</button><button data-s=\"do\" class=\"on\">做题</button><button data-s=\"card\">答题卡</button><button data-s=\"subj\">主观题</button><button data-s=\"wrong\">错题本<i id=\"qzWB\"></i></button>\n        </div>\n        <aside class=\"qz-dir\"><div class=\"pg-h\"><span class=\"eyebrow\">题库目录</span><b id=\"qzTotal\"></b></div><div id=\"qzDir\"></div><div class=\"qz-xfer\" id=\"qzXfer\"></div></aside>\n        <main class=\"qz-main\" id=\"qzMainCol\">\n          <div class=\"qz-head\"><div class=\"qz-ttl\"><span class=\"eyebrow\" id=\"qzGroup\"></span><h2 id=\"qzSet\"></h2></div>\n            <div class=\"qz-tools\"><select id=\"qzMode\" title=\"刷题范围\"><option value=\"all\">全部题目</option><option value=\"todo\">只刷未做</option><option value=\"wrong\">只刷错题</option></select><button id=\"qzR2Set\" class=\"r2b\" title=\"不清记录，重新作答本套已做过的题\">二刷本套</button><button id=\"qzReset\">重做本套</button><button id=\"qzR2End\" class=\"r2b\">结束二刷</button></div></div>\n          <div class=\"qz-prog\"><i id=\"qzBar\"></i></div>\n          <div class=\"qz-links\" id=\"qzLinks\"></div>\n          <div id=\"qzBox\"></div>\n          <div class=\"qz-act\" id=\"qzAct\"><button id=\"qzPrev\">上一题</button><button id=\"qzRes\" class=\"qz-res\" title=\"查看解析\"></button><button id=\"qzGo\" class=\"pri\">确认</button></div>\n          <div id=\"qzSubj\"></div>\n          <div id=\"qzWrong\"></div>\n        </main>\n        <aside class=\"qz-side\"><div class=\"pg-h\"><span class=\"eyebrow\">答题卡</span><b id=\"qzCardT\"></b></div>\n          <div class=\"qz-stat\"><div><b id=\"qsDone\">0</b><span>已做</span></div><div><b id=\"qsOk\">0</b><span>做对</span></div><div><b id=\"qsRate\">–</b><span>正确率</span></div></div>\n          <div class=\"qz-grid\" id=\"qzGrid\"></div>\n          <div class=\"qz-leg\"><span><i class=\"ok\"></i>做对</span><span><i class=\"no\"></i>做错</span><span><i class=\"cur\"></i>当前</span></div>\n          <p class=\"qz-kb\">键盘：1–4 / A–D 选项 · Enter / 空格 下一题 · ← → 翻题 · 按 <b>?</b> 看全部快捷键</p>\n        </aside>\n        <div class=\"qz-empty\" id=\"qzEmpty\"></div>\n      </div>\n    </div>\n";
 /* =====================================================================
-   刷题模块：本地导入题库（.html / .json / .js），作答与错题保存在本机
+   刷题模块：内置题库 quiz-bank.json，也可导入本地题库（.html / .json / .js），作答与错题保存在本机
    ===================================================================== */
 const QZ=(()=>{
   const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -3052,6 +3101,7 @@ const QZ=(()=>{
     SUBJ:{tpl:[],sub:{}}
   };
   let B=(typeof window.__QB==='object'&&window.__QB)||null,inline=!!B,bankSrc=inline?'inline':'';
+  let BUILTIN=null;
   let st=LS.get('kz-state',{set:null,idx:{},ans:{}});st.idx=st.idx||{};st.ans=st.ans||{};if(st.set!=null)st.set=String(st.set);
   let WB=LS.get('kz-wrong',{});
   let mode='all',order=[],pos=0,pick=new Set(),loaded=false,packed=null;
@@ -3075,10 +3125,19 @@ const QZ=(()=>{
     for(const k in WB){if(!/^p[1-8]-\d+$/.test(k))continue;const [s,n]=k.split('-');const q=(B.DATA[s]||[]).find(q=>String(q.n)===n);if(q&&WB[k].a===q.a)delete WB[k];}
     LS.set('kz-wrong',WB);buildOrder();pos=Math.max(0,order.indexOf(st.idx[st.set]||0));loaded=true;
   }
+  async function fetchBuiltin(){
+    if(BUILTIN)return BUILTIN;
+    const r=await fetch('./quiz-bank.json');
+    if(!r.ok)throw new Error('题库文件加载失败');
+    const o=await r.json();
+    if(!o||!o.DATA||!o.SETDEF)throw new Error('题库文件不完整');
+    o.SUBJ=o.SUBJ||{tpl:[],sub:{}};
+    BUILTIN=o;return o;
+  }
   async function load(){
     if(loaded)return true;
     if(!B){try{const saved=await idb.get('bank');if(saved&&saved.DATA&&saved.SETDEF){B=saved;bankSrc='import';}}catch(e){B=null;}}
-    if(!B){B=DEMO_BANK;bankSrc='demo';}
+    if(!B){try{B=await fetchBuiltin();bankSrc='builtin';}catch(e){B=DEMO_BANK;bankSrc='demo';}}
     prep();return !!B;
   }
   function buildOrder(){
@@ -3133,7 +3192,7 @@ const QZ=(()=>{
     const s=setAt(order[pos]),q=qs()[order[pos]],k=key(s,q.n),given=ansOf(k),answered=!!given,x=def(s);
     pick=new Set();
     $('qz').classList.toggle('r2',!!R2);
-    $('qzGroup').textContent=R2?'二刷 · '+nm(s):x.g||'';$('qzSet').innerHTML=(R2?R2.title:nm(st.set))+(bankSrc==='demo'?'<span class="qz-demo">体验示例卷（内置）</span>':'');$('qzCardT').textContent=R2?'二刷':x.k||'';
+    $('qzGroup').textContent=R2?'二刷 · '+nm(s):x.g||'';$('qzSet').innerHTML=(R2?R2.title:nm(st.set))+(bankSrc==='demo'?'<span class="qz-demo">体验示例卷（内置）</span>':bankSrc==='builtin'?'<span class="qz-demo">内置题库</span>':'');$('qzCardT').textContent=R2?'二刷':x.k||'';
     $('qzBar').style.width=((pos+1)/order.length*100)+'%';
     const lk=linksFor(s);
     $('qzLinks').innerHTML=lk.length?'<span>本章相关</span>'+lk.map(([t,i,l])=>`<button data-t="${t}" data-i="${i}">${l} ›</button>`).join(''):'';
@@ -3284,6 +3343,7 @@ const QZ=(()=>{
   function pickSet(id,m){R2=null;$('qz').classList.remove('r2');st.set=String(id);mode=m||'all';$('qzMode').value=mode;buildOrder();const i=order.indexOf(st.idx[st.set]||0);pos=i<0?0:i;save();renderDir();setSub('do');}
   function render(){badge();renderDir();setSub($('qz').dataset.sub||'do');}
   async function show(){
+    if(!loaded){$('qzTotal').textContent='正在加载题库…';$('qzBox').innerHTML='<p class="empty">正在加载内置题库…</p>';}
     const ok=await load();$('qz').classList.toggle('nobank',!ok);
     if(!ok){renderEmpty();return;}render();
   }
@@ -3311,15 +3371,17 @@ const QZ=(()=>{
   }
   function renderXfer(){
     const imported=bankSrc==='import'||bankSrc==='inline';
+    const tip=bankSrc==='demo'?'当前是体验示例卷。可改回内置题库，或导入自己的题库后离线刷题。':bankSrc==='builtin'?'当前是内置题库，打开就能刷。也可导入自己的 .html / .json / .js 题库；导入会换成本次文件，清除后回到内置题库。':'当前题库已保存在这台设备上，断网也能刷。清除导入后回到内置题库。';
     $('qzXfer').innerHTML=`<b>导入本地题库（支持 .html / .json / .js）</b>
-      <p>${bankSrc==='demo'?'当前是体验示例卷（内置）。导入你自己的题库后，可离线刷题。':'当前题库已保存在这台设备上，断网也能刷。'}</p>
+      <p>${tip}</p>
       <button type="button" id="qzPick2">${imported?'更换题库文件':'选择文件导入'}</button>
-      ${imported?'<button type="button" id="qzClear">清除已导入题库</button>':'<button type="button" id="qzDemo2">体验示例卷（内置）</button>'}
+      ${imported?'<button type="button" id="qzClear">清除已导入题库</button>':(bankSrc==='demo'?'<button type="button" id="qzBuiltin2">回到内置题库</button>':'<button type="button" id="qzDemo2">体验示例卷（内置）</button>')}
       <input type="file" id="qzFile2" accept=".html,.htm,.js,.json,.txt" hidden>`;
     $('qzPick2').onclick=()=>$('qzFile2').click();
     $('qzFile2').onchange=e=>{const f=e.target.files[0];if(f)importFile(f);e.target.value='';};
     const c=$('qzClear');if(c)c.onclick=()=>{if(c.dataset.arm!=='1'){c.dataset.arm='1';c.textContent='再点一次确认清除';setTimeout(()=>{if(c.isConnected){c.dataset.arm='';c.textContent='清除已导入题库';}},3000);return;}clearBank();};
     const d=$('qzDemo2');if(d)d.onclick=()=>useDemo();
+    const b=$('qzBuiltin2');if(b)b.onclick=()=>useBuiltin();
   }
   function sliceJson(text,i){
     while(i<text.length&&/\s/.test(text[i]))i++;
@@ -3370,19 +3432,26 @@ const QZ=(()=>{
     return `<div class="qz-imp"><h3>导入本地题库（支持 .html / .json / .js）</h3>
       <p>选择你自己的刷题页面或题库文件。导入后保存在这台设备上，断网也能刷题。支持独立 .html 页面（读取其中的题目数据）、.json 题库，以及 .js 题库文件。</p>
       <div class="srow"><button class="pbtn pri" id="${idPick}">选择文件导入</button>
+      <button class="pbtn" id="qzBuiltin">打开内置题库</button>
       <button class="pbtn" id="qzDemo">体验示例卷（内置）</button></div>
       <input type="file" id="${idFile}" accept=".html,.htm,.js,.json,.txt" hidden></div>`;
   }
   function bindImport(idPick,idFile){
     const p=$(idPick),f=$(idFile);if(p&&f){p.onclick=()=>f.click();f.onchange=e=>{const file=e.target.files[0];if(file)importFile(file);e.target.value='';};}
     const d=$('qzDemo');if(d)d.onclick=()=>useDemo();
+    const b=$('qzBuiltin');if(b)b.onclick=()=>useBuiltin();
+  }
+  async function useBuiltin(){
+    try{B=await fetchBuiltin();bankSrc='builtin';inline=false;loaded=false;prep();$('qz').classList.remove('nobank');render();v10Refresh();toast('已打开内置题库');}
+    catch(e){toast('内置题库加载失败：'+(e.message||e));}
   }
   async function useDemo(){
     B=DEMO_BANK;bankSrc='demo';inline=false;loaded=false;prep();$('qz').classList.remove('nobank');render();v10Refresh();toast('已打开体验示例卷');
   }
   async function clearBank(){
     try{await idb.del('bank');}catch(e){}
-    B=DEMO_BANK;bankSrc='demo';inline=false;loaded=false;prep();render();v10Refresh();toast('已清除导入的题库，回到体验示例卷');
+    try{B=await fetchBuiltin();bankSrc='builtin';inline=false;loaded=false;prep();render();v10Refresh();toast('已清除导入的题库，回到内置题库');}
+    catch(e){B=DEMO_BANK;bankSrc='demo';inline=false;loaded=false;prep();render();v10Refresh();toast('已清除导入的题库，内置题库暂时无法加载');}
   }
   function renderEmpty(){
     $('qzEmpty').innerHTML=`<p class="eyebrow">刷题</p><h2>导入题库，开始刷题</h2>
@@ -3761,8 +3830,8 @@ function renderHome(){
   todo.push(due.length?`<button class="hot" data-act="review"><span class="n">${due.length}</span><span><b>到期复习</b><small>按记忆曲线今天该回顾的事件和图解，先做这个</small></span><span class="go">开始复习 ›</span></button>`
     :`<button class="done" data-act="new"><span class="n">✓</span><span><b>今天没有到期复习</b><small>学几个新事件：自测挖空 → 自评 → 自动排进复习计划</small></span><span class="go">学新事件 ›</span></button>`);
   const q=QZ.summary();
-  todo.push(q.has?`<button data-act="quiz"><span class="n">${q.setTotal?Math.round(q.setDone/q.setTotal*100):0}<small style="font-size:10px;display:inline">%</small></span><span><b>${q.demo?'体验示例卷':'继续刷题'}</b><small>${q.set} · 已做 ${q.setDone} / ${q.setTotal}</small></span><span class="go">接着做 ›</span></button>`
-    :`<button data-act="quiz"><span class="n">题</span><span><b>刷题</b><small>导入本地题库，或先用内置示例卷体验</small></span><span class="go">去刷题 ›</span></button>`);
+    todo.push(q.has?`<button data-act="quiz"><span class="n">${q.setTotal?Math.round(q.setDone/q.setTotal*100):0}<small style="font-size:10px;display:inline">%</small></span><span><b>${q.demo?'体验示例卷':'继续刷题'}</b><small>${q.set} · 已做 ${q.setDone} / ${q.setTotal}</small></span><span class="go">接着做 ›</span></button>`
+    :`<button data-act="quiz"><span class="n">题</span><span><b>刷题</b><small>打开内置题库即可练习，也可导入自己的题库</small></span><span class="go">去刷题 ›</span></button>`);
   if(q.wrong)todo.push(`<button data-act="wrong"><span class="n">${q.wrong}</span><span><b>错题本</b><small>答错的题集中在这里，考前优先清掉</small></span><span class="go">看错题 ›</span></button>`);
   todo.push(`<button data-act="map"><span class="n">${S.cur?String(S.cur.y).slice(2):'轴'}</span><span><b>接着看时空轴</b><small>上次看到：${S.cur?S.cur.y+' 年 '+S.cur.title:'1840 年'}</small></span><span class="go">回到地图 ›</span></button>`);
   todo.push(`<button data-act="card" data-id="${nextCard.id}"><span class="n">图</span><span><b>看一张动画图解</b><small>${nextCard.t}</small></span><span class="go">看动画 ›</span></button>`);
@@ -3771,7 +3840,7 @@ function renderHome(){
   todo.push(`<button data-act="sz"><span class="n">政</span><span><b>背一组时政热点</b><small>${sz.n} 条 2026 年时政，考点已高亮，可切到挖空背诵${sz.updatedAt?' · 更新于 '+sz.updatedAt:''}</small></span><span class="go">去背时政 ›</span></button>`);
   const svg=v=>`<svg viewBox="0 0 24 24">${$('rail').querySelector(`[data-v=${v}] svg`).innerHTML}</svg>`;
   const mods=[['map','时空轴','地图 + 时间轴看懂 1840—2025 的脉络，专题线索把考点串成线。',`${EVENTS.length} 个事件 · ${nTh} 条专题`,(ev.n-ev.none)/ev.n],
-    ['quiz','刷题',q.demo?'先用内置示例卷体验做题、错题本和二刷，也可以导入自己的题库。':'导入本地题库后离线刷题，错题自动入本，支持二刷和重新做题。',q.has?`已做 ${q.done} / ${q.total} · 正确率 ${q.done?Math.round(q.ok/q.done*100)+'%':'–'}`:'未导入题库',q.total?q.done/q.total:0],
+    ['quiz','刷题',q.demo?'先用内置示例卷体验做题、错题本和二刷，也可以导入自己的题库。':'内置客观题库可直接刷，错题自动入本，支持二刷和重新做题，也可导入自己的题库。',q.has?`已做 ${q.done} / ${q.total} · 正确率 ${q.done?Math.round(q.ok/q.done*100)+'%':'–'}`:'题库加载中',q.total?q.done/q.total:0],
     ['sz','时政','2026 年国内外时政按会议、讲话、科技、外交分类，高频考点高亮，可挖空背诵，联网自动更新。',`${sz.n} 条 · 已掌握 ${sz.good}`,sz.n?sz.good/sz.n:0],
     ['kb','图解','马原、政经用动画讲清：资本循环、剩余价值、有机构成，可动手算。',`${CARDS.length} 张图解 · 已自测 ${kc.n-kc.none}`,(kc.n-kc.none)/kc.n],
     ['study','复习','间隔复习计划：到期提醒、薄弱点、收藏都在这里。',`到期 ${due.length} · 已掌握 ${all.good}`,all.good/all.n]];
@@ -3781,8 +3850,8 @@ function renderHome(){
      <button class="hero-x" data-act="hero-off" aria-label="关闭介绍">✕</button>
      <p class="eyebrow">考研政治 · 可视化学习</p>
      <h2>把 1840—2025 的考点，<br>装进一张会动的地图</h2>
-     <p>${EVENTS.length} 个史纲、毛中特核心考点事件落在地图上，疆域变化和进军路线随时间轴播放；${nTh} 条专题线索把同类考点串成表；${CARDS.length} 张动画图解把马原、政经讲透；时政板块收录 2026 年热点，考点高亮、联网自动更新；刷题支持导入本地题库、错题本和二刷。每个知识点都能挖空自测，按记忆曲线自动安排复习。</p>
-     <div class="hero-f"><span><b>${EVENTS.length}</b>考点事件</span><span><b>${nTh}</b>专题线索</span><span><b>${CARDS.length}</b>动画图解</span><span><b>${sz.n}</b>时政热点</span><span><b>刷题</b>导入题库</span><span><b>离线</b>断网可用</span></div>
+     <p>${EVENTS.length} 个史纲、毛中特核心考点事件落在地图上，疆域变化和进军路线随时间轴播放；${nTh} 条专题线索把同类考点串成表；${CARDS.length} 张动画图解把马原、政经讲透；时政板块收录 2026 年热点，考点高亮、联网自动更新；刷题内置客观题库，也支持导入本地题库、错题本和二刷。每个知识点都能挖空自测，按记忆曲线自动安排复习。</p>
+     <div class="hero-f"><span><b>${EVENTS.length}</b>考点事件</span><span><b>${nTh}</b>专题线索</span><span><b>${CARDS.length}</b>动画图解</span><span><b>${sz.n}</b>时政热点</span><span><b>刷题</b>内置题库</span><span><b>离线</b>断网可用</span></div>
      <div class="srow"><button class="pbtn pri" data-act="tour">▶ 从 1840 年开始播放</button><button class="pbtn" data-go="quiz">去刷题</button><button class="pbtn" data-go="sz">看时政热点</button></div>
    </section>`:'';
   const tip=matchMedia('(pointer:coarse)').matches&&!isStandalone()&&!flag('kyTipOff')?`<div class="a2tip" role="note">${IC_PHONE}<span><b>${isWeChat?'正在微信里打开':'添加到手机桌面'}</b><small>${isWeChat?'微信里无法添加到桌面：点右上角 ··· 选“在浏览器打开”':'像 App 一样全屏打开，断网也能复习'}</small></span><button class="a2go" data-act="a2hs">怎么添加</button><button class="a2x" data-act="tip-off" aria-label="不再提示">✕</button></div>`:'';
