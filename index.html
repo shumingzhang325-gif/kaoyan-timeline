@@ -1208,12 +1208,13 @@ summary.kcur{border-radius:9px}
   .qz-act{position:fixed;left:0;right:0;bottom:calc(var(--tab) + var(--sb));z-index:24;margin:0;padding:8px 12px;background:rgba(11,13,18,.96);border-top:1px solid var(--bd);backdrop-filter:blur(10px)}
   .qz-act button{height:44px}
   .pairs{grid-template-columns:1fr 1fr;gap:8px}
-  .pc{min-height:112px;perspective:none}
-  .pc span{position:relative;inset:auto;min-height:112px;transform:none!important;-webkit-transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible;transition:none;font-size:13.5px;line-height:1.5;padding:10px 11px}
+  .pc{display:grid;min-height:112px;perspective:800px;-webkit-perspective:800px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+  .pc span{grid-area:1/1;position:relative;inset:auto;min-height:112px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;font-size:13.5px;line-height:1.5;padding:10px 11px}
+  .pf{transform:rotateY(0deg)}
+  .pb{display:flex;transform:rotateY(180deg)}
+  .pc.flip .pf{transform:rotateY(-180deg)}
+  .pc.flip .pb{display:flex;transform:rotateY(0deg)}
   .pf::after{font-size:11px}
-  .pb{display:none;transform:none}
-  .pc.flip .pf{display:none}
-  .pc.flip .pb{display:flex}
   .kb-list button{min-height:40px}
   .szm button,.szf{min-height:36px}
   .szf{width:40px;height:40px}
