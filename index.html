@@ -282,7 +282,7 @@ header{padding:10px 18px 10px;border-bottom:1px solid var(--line);background:lin
 .veil,.veil *{color:transparent!important;user-select:none}
 .veil{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 70%,transparent 70% 100%);background-size:100% 1.2em;background-repeat:no-repeat;background-position:0 .3em;border-radius:4px}
 .th-b td:nth-child(2){white-space:nowrap}
-#thSel{max-width:190px}
+#thSel{max-width:220px}
 .lbody{flex:1}
 .app.present .pbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:rgba(9,11,15,.75)}
 .pbar button{height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:#141821;font-size:13px;white-space:nowrap}
@@ -1246,7 +1246,7 @@ summary.kcur{border-radius:9px}
       <button class="cbtn" id="bSpeed" title="播放速度">1X ▾</button>
       <button class="cbtn" id="bDir" title="播放方向">→ 正放</button>
       <button class="cbtn tog" id="bQuiz" title="挖空关键词，先回忆再揭示">✎ 自测</button>
-      <select class="jump" id="thSel" title="专题线索"><option value="">专题线索 ▾</option></select>
+      <select class="jump" id="thSel" title="专题线索"><option value="">全部事件（不限专题）</option></select>
       <div class="sep"></div>
       <label class="chk"><input type="checkbox" class="gold" id="oSlow" checked>节点减速</label>
       <label class="chk"><input type="checkbox" id="oBg" checked>地图背景</label>
@@ -2341,7 +2341,7 @@ bindOpt('oLab','lab',()=>document.querySelectorAll('.plab').forEach(g=>g.classLi
 bindOpt('oHint','hint',()=>$('hint').classList.toggle('off',!S.opt.hint));
 
 function renderSeg(){$('seg').innerHTML=CATS.map(c=>`<button class="${c===S.cat?'on':''}" data-c="${c}">${c}</button>`).join('');}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;renderSeg();tlBuild();renderOverlays();setYear(S.year,true);});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;if(S.thread)openThread(null);renderSeg();tlBuild();renderOverlays();setYear(S.year,true);});
 
 /* 顶部按钮 */
 $('bSide').onclick=()=>{const on=$('app').classList.toggle('noside');$('bSide').textContent=on?'显示边栏':'隐藏边栏';};
@@ -3758,7 +3758,7 @@ const SZC=(()=>{
     const before=sig(data);
     try{
       const ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl&&setTimeout(()=>ctl.abort(),8000);
-      const r=await fetch('shizheng.json',{cache:'no-cache',signal:ctl?ctl.signal:undefined});if(tm)clearTimeout(tm);
+      const r=await fetch('shizheng.json?t='+Date.now(),{cache:'no-cache',signal:ctl?ctl.signal:undefined});if(tm)clearTimeout(tm);
       if(!r.ok)throw new Error('HTTP '+r.status);
       const j=await r.json();if(!use(j,'net'))throw new Error('bad data');
       try{localStorage.setItem('kySzData',JSON.stringify(j));}catch(e){}
@@ -3977,7 +3977,7 @@ function init(){
   if(byId[hid]){if(!matches(byId[hid]))S.cat='全部';renderSeg();}
   tlBuild();
   setYear(byId[hid]?byId[hid].t:byId.e1840.t,true);
-  $('thSel').innerHTML='<option value="">专题线索 ▾</option>'+Object.entries(THREADS).map(([k,T])=>`<option value="${k}">${T.t}</option>`).join('');
+  $('thSel').innerHTML='<option value="">全部事件（不限专题）</option>'+Object.entries(THREADS).map(([k,T])=>`<option value="${k}">${T.t}</option>`).join('');
   if(hid.startsWith('th-')&&THREADS[hid.slice(3)])openThread(hid.slice(3));
   setView(byId[hid]||hid.startsWith('th-')?'map':['quiz','kb','study','sz'].includes(hid)?hid:'home');
   QZ.bind();QZ.load().then(()=>v10Refresh()).catch(()=>{});

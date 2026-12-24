@@ -23,6 +23,8 @@
 
 内置题库放在 `quiz-bank.json`，打开「刷题」会自动加载。导入题库：在目录里选择本地文件。独立刷题页面（`.html`）会读取其中的题目数据；也可以导入 `.json` 或 `.js` 题库。导入后会换成该文件，并保存在这台设备上；清除导入后回到内置题库。
 
-更新时政：编辑 `shizheng.json`，在 `items` 里追加条目（文字中用 `==关键词==` 标出考点），并把 `updatedAt` 改成当天日期后上传。已安装的用户联网打开时会自动拿到新时政。
+更新时政：仓库已配置 GitHub Actions，每天北京时间 09:00 自动抓取公开时政并写入 `shizheng.json`。也可在 Actions 里手动运行 `Update shizheng`。需要在仓库 Settings → Secrets 中配置 `DEEPSEEK_API_KEY`。如需手工补一条，编辑 `shizheng.json`，在 `items` 里追加条目（文字中用 `==关键词==` 标出考点），并把 `updatedAt` 改成当天日期后上传。已安装的用户联网打开时会自动拿到新时政，也可点「刷新热点」。
+
+本地预览自动更新（不写文件）：`python3 scripts/update_shizheng.py --dry-run`。只检查合并与校验逻辑：`python3 scripts/update_shizheng.py --self-test`。
 
 更新 `index.html` 后，把 `sw.js` 里的缓存版本号（`CACHE`）改成新值再上传，已安装的用户下次打开会拿到新版本。
