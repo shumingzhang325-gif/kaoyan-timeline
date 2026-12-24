@@ -1220,6 +1220,51 @@ summary.kcur{border-radius:9px}
   .szf{width:40px;height:40px}
 }
 
+/* ===== v27：手机考点卡 —— 正文在评分条上方独立滚动，避免自评栏盖住关键考点 ===== */
+@media (max-width:599px) and (min-height:501px){
+  .app[data-view=card] .lcard{
+    display:flex!important;
+    flex-direction:column;
+    height:calc(100dvh - var(--hh) - var(--tab) - 56px - var(--sb) - 20px);
+    max-height:calc(100dvh - var(--hh) - var(--tab) - 56px - var(--sb) - 20px);
+    margin:calc(var(--hh) + 10px) 10px calc(var(--tab) + 56px + var(--sb) + 10px)!important;
+    overflow:hidden;
+    border-radius:12px;
+  }
+  .app[data-view=card] .lhead{flex:none}
+  .app[data-view=card] .lbody{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:18px;
+  }
+  .app[data-view=card] .rate,
+  .app.quiz[data-view=card] .rate{
+    position:static;
+    flex:none;
+    background:#0c0f14;
+    border-radius:0 0 12px 12px;
+  }
+  .app[data-view=card] .rcol{
+    margin:0 10px calc(var(--tab) + 70px + var(--sb))!important;
+  }
+}
+@media (max-height:500px) and (max-width:1000px){
+  .app[data-view=card] .lcard{
+    height:auto;
+    max-height:none;
+    margin-bottom:calc(var(--tab) + 66px + var(--sb))!important;
+    overflow:visible;
+  }
+  .app[data-view=card] .lbody{overflow:visible}
+  .app.quiz[data-view=card] .lbody{padding-bottom:108px}
+  .app[data-view=card] .rate{
+    background:#0c0f14;
+    bottom:calc(var(--tab) + 56px + var(--sb));
+  }
+}
+
 </style>
 </head>
 <body>
