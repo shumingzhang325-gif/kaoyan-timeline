@@ -1,0 +1,41 @@
+name: Update shizheng
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Self-test merge and validation
+        run: python3 scripts/update_shizheng.py --self-test
+
+      - name: Update shizheng.json
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python3 scripts/update_shizheng.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- shizheng.json; then
+            echo "shizheng.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shizheng.json
+          git commit -m "chore: update daily current-affairs notes"
+          git push origin HEAD:main
