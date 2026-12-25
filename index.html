@@ -1355,7 +1355,7 @@ html[data-theme=light] .app[data-view=kb] .page{background:var(--kb-bg)}
 .kb28-nav{display:flex;align-items:center;gap:6px}
 .kb28-nav button{height:32px;min-width:32px;padding:0 10px;border-radius:8px;border:1px solid var(--kb-line);background:var(--kb-paper);color:var(--kb-ink)}
 .kb28-stage{background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:18px;padding:10px 8px 8px;box-shadow:var(--kb-shadow);min-height:280px}
-.kb28-stage svg.dg{width:100%;height:auto;display:block;max-height:min(62vh,560px)}
+.kb28-stage svg.dg{width:100%;height:auto;display:block;max-height:none}
 .kb28-hint{text-align:center;font-size:12px;color:var(--kb-dim);padding:6px 4px 2px}
 .kb28-sheet{background:var(--kb-sheet);border:1.5px solid var(--kb-accent);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--kb-shadow)}
 .kb28-sheet-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -1425,7 +1425,7 @@ svg.dg .cross{stroke:var(--kb-bad-s);stroke-width:2.2}
 @media (min-width:600px) and (min-height:501px){
   .app[data-view=kb] .kb.kb28{display:grid}
   .kb.kb28 .kb-r{overflow:auto}
-  .kb28-stage svg.dg{max-height:min(58vh,620px)}
+  .kb28-stage svg.dg{max-height:none}
 }
 @media (min-width:1024px) and (min-height:501px){
   .kb.kb28 .kb-r{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);grid-template-rows:auto auto 1fr auto;column-gap:18px;align-content:start}
@@ -1443,13 +1443,18 @@ svg.dg .cross{stroke:var(--kb-bad-s);stroke-width:2.2}
   .kb.kb28 .kb-lh{display:none}
   .kb.kb28 .kb-list{display:flex;gap:6px;overflow-x:auto;padding:8px;flex-wrap:nowrap}
   .kb.kb28 .kb-list button{flex:none;width:auto;white-space:nowrap;border:1px solid var(--kb-line);border-radius:999px;padding:7px 11px;font-size:12.5px;background:var(--kb-paper)}
-  .kb.kb28 .kb-r{padding:8px 10px 10px;overflow:hidden;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-  .kb28-head{flex:none}
-  .kb28-head h2{font-size:20px}
-  .kb28-stage{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column}
-  .kb28-stage svg.dg{display:block;width:100%;height:auto;max-height:none;flex:none}
+  .kb.kb28 .kb-r{padding:6px 10px 8px;overflow:hidden;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+  .kb28-head{flex:none;gap:4px}
+  .kb28-head h2{font-size:18px}
+  .kb28-nav button{height:28px}
+  .kb28-stage{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+  .kb28-stage:has(.kb28-pairs){overflow:auto;align-items:stretch;justify-content:flex-start}
+  .kb28-stage svg.dg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;flex:1 1 auto;min-height:0}
   .kb28-hint,.kb28-sheet,.kb28 .kb-rate{flex:none}
-  .kb28-sheet{max-height:28vh;overflow:auto}
+  .kb28-hint{padding:2px 4px 0}
+  .kb28-sheet{max-height:26vh;overflow:auto;padding:10px 12px 8px}
+  .kb28-plain{font-size:13.5px;line-height:1.55}
+  .kb28-trap{margin-top:8px;padding:8px 10px;font-size:12.5px;line-height:1.5}
   .kb28-modal{padding:0;align-items:flex-end}
   .kb28-modal-b{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
@@ -1528,7 +1533,7 @@ svg.dg .cross{stroke:var(--kb-bad-s);stroke-width:2.2}
             <span class="kb28-subj" id="kbSubj">马原</span>
             <span class="kb28-idx" id="kbIdx">图解 01 / 22</span>
             <span class="kb28-sp"></span>
-            <button type="button" class="kb28-theme" id="kbTheme" title="白天 / 黑夜 / 跟随系统">☾</button>
+            <button type="button" class="kb28-theme" id="kbTheme" title="白天 / 黑夜">☾</button>
             <button type="button" class="kb28-quizbtn" id="kbQuizBtn">⚡ 测 1 题</button>
           </div>
           <h2 id="kbTitle"></h2>
@@ -3299,11 +3304,10 @@ function applyTheme(){
   const b=$('kbTheme');if(b)b.textContent=t==='dark'?'☀':'☾';
 }
 function cycleTheme(){
-  const order=['auto','light','dark'];
-  const n=order[(order.indexOf(themePref())+1)%3];
+  const n=resolvedTheme()==='dark'?'light':'dark';
   try{localStorage.setItem('kyTheme',n);}catch(e){}
   applyTheme();
-  toast(n==='auto'?'已跟随系统白天/黑夜':n==='light'?'已切换白天模式':'已切换黑夜模式');
+  toast(n==='light'?'已切换白天模式':'已切换黑夜模式');
 }
 applyTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themePref()==='auto')applyTheme();});
@@ -3311,6 +3315,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(the
 function dgEl(w,h){
   const s=document.createElementNS(NS,'svg');
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.setAttribute('preserveAspectRatio','xMidYMid meet');
   s.setAttribute('class','dg');
   s.setAttribute('role','img');
   return s;
@@ -3337,182 +3342,186 @@ function markSel(svg,id){
 }
 
 function drawHouse(svg,c){
-  mk('path',{d:'M36 108 L180 22 L324 108 Z',class:'roof'},svg);
-  T(svg,180,64,'上层建筑（楼房）','roof-t');
-  T(svg,180,82,'建在地基之上，并反过来保护地基','s');
+  mk('path',{d:'M24 78 L168 12 L312 78 Z',class:'roof'},svg);
+  T(svg,168,44,'上层建筑（楼房）','roof-t');
+  T(svg,168,62,'建在地基之上，并反过来保护地基','s');
   const roofHit=mk('g',{class:'dg-n','data-nid':'roof',tabindex:'0',role:'button'},svg);
-  mk('path',{d:'M36 108 L180 22 L324 108 Z',fill:'transparent',stroke:'transparent'},roofHit);
+  mk('path',{d:'M24 78 L168 12 L312 78 Z',fill:'transparent',stroke:'transparent'},roofHit);
 
-  node(svg,'zz','room',g=>{rectN(g,24,118,150,100,12);T(g,99,138,'占主导地位','xs');T(g,99,158,'政治上层建筑','t');lines(g,99,176,['法律 · 制度 · 法院'],'s');T(g,99,198,'核心：国家政权','s');});
-  node(svg,'gn','room2',g=>{rectN(g,186,118,150,100,12);T(g,261,142,'观念上层建筑','t');lines(g,261,162,['社会意识形态','政治法律思想','道德 · 艺术'],'s',16);});
-  node(svg,'jj','base',g=>{rectN(g,24,246,312,84,14);T(g,180,274,'经济基础（地基）','t');lines(g,180,294,['= 占统治地位的生产关系总和','社会里“怎么分蛋糕”的经济关系'],'s',16);});
-  node(svg,'sc','soil',g=>{rectN(g,24,356,312,78,14);T(g,180,384,'生产力（土壤与动力）','t');lines(g,180,404,['工具 · 科技 · AI · 劳动者本领','社会发展的最终决定力量'],'s',16);});
-  arrow(svg,180,352,180,334);
-  T(svg,214,348,'最终决定','xs','start');
-  mk('path',{d:'M300 268 C342 228, 342 176, 312 136',class:'arr'},svg);
-  T(svg,180,234,'决定 / 反作用','xs');
+  node(svg,'zz','room',g=>{rectN(g,16,88,148,70,12);T(g,90,106,'占主导地位','xs');T(g,90,124,'政治上层建筑','t');T(g,90,142,'法律 · 制度 · 法院','s');T(g,90,156,'核心：国家政权','xs');});
+  node(svg,'gn','room2',g=>{rectN(g,176,88,148,70,12);T(g,250,108,'观念上层建筑','t');lines(g,250,126,['社会意识形态','政治法律思想','道德 · 艺术'],'s',14);});
+  node(svg,'jj','base',g=>{rectN(g,16,184,308,48,12);T(g,170,204,'经济基础（地基）','t');T(g,170,222,'= 生产关系总和 · 怎么分蛋糕','s');});
+  node(svg,'sc','soil',g=>{rectN(g,16,248,308,46,12);T(g,170,266,'生产力（土壤与动力）','t');T(g,170,284,'工具 · 科技 · AI · 劳动者本领','s');});
+  arrow(svg,170,246,170,234);
+  T(svg,186,244,'最终决定','xs','start');
+  mk('path',{d:'M328 176 C356 168, 362 128, 336 104',class:'arr'},svg);
+  mk('polygon',{class:'arrf',points:'336,104 346,110 334,116'},svg);
+  mk('path',{d:'M336 150 C368 158, 368 176, 336 190',class:'arr'},svg);
+  mk('polygon',{class:'arrf',points:'336,190 346,182 334,178'},svg);
+  T(svg,392,128,'反作用','xs');
+  T(svg,392,176,'决定','xs');
 }
 function drawSplit3(svg){
-  node(svg,'p','ok',g=>{rectN(g,110,210,140,64,14);T(g,180,236,'人类实践','t');T(g,180,256,'改造世界','s');});
-  node(svg,'ns','',g=>{rectN(g,20,24,320,70,12);T(g,180,50,'自然界  →  人类社会','t');T(g,180,72,'劳动把人从自然界中分化出来','s');});
-  node(svg,'zx','room',g=>{rectN(g,20,108,320,70,12);T(g,180,134,'客观世界  →  主观世界','t');T(g,180,156,'外面的事实，变成脑子里的认识','s');});
-  node(svg,'xx','room2',g=>{rectN(g,20,300,320,70,12);T(g,180,326,'现实世界  →  虚拟世界','t');T(g,180,348,'网络与数字空间也来自实践','s');});
-  arrow(svg,180,94,180,118);arrow(svg,180,178,180,208);arrow(svg,180,274,180,298);
+  node(svg,'ns','',g=>{rectN(g,20,8,320,52,12);T(g,180,30,'自然界  →  人类社会','t');T(g,180,48,'劳动把人从自然界中分化出来','s');});
+  node(svg,'zx','room',g=>{rectN(g,20,72,320,52,12);T(g,180,94,'客观世界  →  主观世界','t');T(g,180,112,'外面的事实，变成脑子里的认识','s');});
+  node(svg,'p','ok',g=>{rectN(g,110,136,140,48,14);T(g,180,156,'人类实践','t');T(g,180,174,'改造世界','s');});
+  node(svg,'xx','room2',g=>{rectN(g,20,196,320,52,12);T(g,180,218,'现实世界  →  虚拟世界','t');T(g,180,236,'网络与数字空间也来自实践','s');});
+  arrow(svg,180,60,180,72);arrow(svg,180,124,180,136);arrow(svg,180,184,180,196);
 }
 function drawNest(svg,c){
   const ids=['n1','n2','n3','n4','n5','n6'];
   const labs=[['价值','使用价值'],['必然性','偶然性'],['斗争性','同一性'],['绝对性','相对性'],['普遍性','特殊性'],['共性','个性']];
   ids.forEach((id,i)=>{
-    const cx=70+(i%3)*110, cy=72+Math.floor(i/3)*128;
+    const cx=70+(i%3)*110, cy=58+Math.floor(i/3)*108;
     node(svg,id,'',g=>{
-      mk('circle',{cx,cy,r:44,class:'dg-fill'},g);
-      mk('circle',{cx,cy:cy-2,r:22,class:'dg-fill'},g);
-      T(g,cx,cy+2,labs[i][0],'t');
-      T(g,cx,cy+58,labs[i][1],'s');
+      mk('circle',{cx,cy,r:40,class:'dg-fill'},g);
+      mk('circle',{cx,cy:cy-16,r:10,class:'dg-fill'},g);
+      T(g,cx,cy+10,labs[i][0],'t');
+      T(g,cx,cy+54,labs[i][1],'s');
     });
   });
-  T(svg,180,282,'里面的「寓于」外面的之中','s');
+  T(svg,180,248,'里面的「寓于」外面的之中','s');
 }
 function drawFork(svg){
-  node(svg,'zy','ok',g=>{rectN(g,70,20,220,64,14);T(g,180,46,'自由','t');T(g,180,66,'认识必然 · 争取自由','s');});
-  mk('path',{d:'M180 84 L180 118',class:'arr'},svg);
-  node(svg,'zs','room',g=>{rectN(g,16,130,156,120,14);T(g,94,158,'知识性认识','t');lines(g,94,182,['问：是什么','目的：求真','反映客观规律'],'s',18);});
-  node(svg,'pj','room2',g=>{rectN(g,188,130,156,120,14);T(g,266,158,'评价性认识','t');lines(g,266,182,['问：应该怎样','目的：求善求美','含主体需要'],'s',18);});
-  node(svg,'qm','base',g=>{rectN(g,40,280,280,70,14);T(g,180,308,'人的自由全面发展','t');T(g,180,330,'根本价值目标','s');});
+  node(svg,'zy','ok',g=>{rectN(g,70,8,220,48,14);T(g,180,28,'自由','t');T(g,180,46,'认识必然 · 争取自由','s');});
+  mk('path',{d:'M180 56 L180 72',class:'arr'},svg);
+  node(svg,'zs','room',g=>{rectN(g,16,78,156,96,14);T(g,94,102,'知识性认识','t');lines(g,94,122,['问：是什么','目的：求真','反映客观规律'],'s',16);});
+  node(svg,'pj','room2',g=>{rectN(g,188,78,156,96,14);T(g,266,102,'评价性认识','t');lines(g,266,122,['问：应该怎样','目的：求善求美','含主体需要'],'s',16);});
+  node(svg,'qm','base',g=>{rectN(g,40,190,280,52,14);T(g,180,212,'人的自由全面发展','t');T(g,180,230,'根本价值目标','s');});
 }
 function drawBooks(svg,c){
   const ids=Object.keys(c.nodes);
   ids.forEach((id,i)=>{
-    const y=16+i*38;
+    const y=6+i*30;
     node(svg,id,i===4?'ok':'',g=>{
-      rectN(g,24,y,312,34,10);
-      T(g,180,y+22,c.nodes[id].name,'t');
+      rectN(g,24,y,312,28,8);
+      T(g,180,y+19,c.nodes[id].name,'t');
     });
   });
 }
 function drawCompare(svg,c){
-  T(svg,96,22,c.left,'s');T(svg,264,22,c.right,'s');
+  T(svg,96,16,c.left,'s');T(svg,264,16,c.right,'s');
   const ids=Object.keys(c.nodes);
   ids.forEach((id,i)=>{
     const col=i%2, row=Math.floor(i/2);
-    const x=16+col*172, y=36+row*130;
+    const x=16+col*172, y=26+row*100;
     node(svg,id,col?'room2':'room',g=>{
-      rectN(g,x,y,156,118,14);
+      rectN(g,x,y,156,92,14);
       const name=c.nodes[id].name;
       const parts=name.length>8?[name.slice(0,8),name.slice(8)]:[name];
-      lines(g,x+78,y+48,parts,'t',16);
+      lines(g,x+78,y+40,parts,'t',16);
     });
   });
 }
 function drawHub(svg){
-  node(svg,'h','ok',g=>{rectN(g,110,168,140,70,16);T(g,180,198,'金融寡头','t');T(g,180,218,'金融资本人格化','s');});
-  node(svg,'e','room',g=>{rectN(g,16,24,156,80,12);T(g,94,54,'经济领域','t');T(g,94,76,'参与制','s');});
-  node(svg,'p','room2',g=>{rectN(g,188,24,156,80,12);T(g,266,54,'政治领域','t');T(g,266,76,'个人联合','s');});
-  node(svg,'s','',g=>{rectN(g,188,300,156,80,12);T(g,266,330,'社会生活','t');T(g,266,352,'新闻科教文化','s');});
-  node(svg,'f','soil',g=>{rectN(g,16,300,156,80,12);T(g,94,330,'形成途径','t');T(g,94,352,'三条路焊在一起','s');});
-  arrow(svg,94,104,140,168);arrow(svg,266,104,220,168);arrow(svg,220,238,266,300);arrow(svg,94,300,140,238);
+  node(svg,'h','ok',g=>{rectN(g,110,108,140,56,16);T(g,180,132,'金融寡头','t');T(g,180,150,'金融资本人格化','s');});
+  node(svg,'e','room',g=>{rectN(g,16,12,156,64,12);T(g,94,38,'经济领域','t');T(g,94,58,'参与制','s');});
+  node(svg,'p','room2',g=>{rectN(g,188,12,156,64,12);T(g,266,38,'政治领域','t');T(g,266,58,'个人联合','s');});
+  node(svg,'s','',g=>{rectN(g,188,196,156,64,12);T(g,266,222,'社会生活','t');T(g,266,242,'新闻科教文化','s');});
+  node(svg,'f','soil',g=>{rectN(g,16,196,156,64,12);T(g,94,222,'形成途径','t');T(g,94,242,'三条路焊在一起','s');});
+  arrow(svg,94,76,140,108);arrow(svg,266,76,220,108);arrow(svg,220,164,266,196);arrow(svg,94,196,140,164);
 }
 function drawCycle(svg){
-  mk('circle',{cx:180,cy:168,r:108,fill:'none',class:'dash'},svg);
-  node(svg,'g','ok',g=>{mk('circle',{cx:180,cy:52,r:40,class:'dg-fill'},g);T(g,180,48,'货币资本','t');T(g,180,66,'G','s');});
-  node(svg,'p','room',g=>{mk('circle',{cx:292,cy:230,r:40,class:'dg-fill'},g);T(g,292,226,'生产资本','t');T(g,292,244,'P','s');});
-  node(svg,'w','room2',g=>{mk('circle',{cx:68,cy:230,r:40,class:'dg-fill'},g);T(g,68,226,'商品资本','t');T(g,68,244,'W′','s');});
-  T(svg,180,168,'并存 · 继起','t');
-  node(svg,'bx','',g=>{rectN(g,40,300,280,44,12);T(g,180,327,'空间上并存 · 时间上继起','t');});
-  node(svg,'hf','soil',g=>{rectN(g,40,352,280,52,12);T(g,180,374,'三种划分不要混','t');T(g,180,392,'不变/可变 · 职能 · 周转','s');});
+  mk('circle',{cx:180,cy:118,r:78,fill:'none',class:'dash'},svg);
+  node(svg,'g','ok',g=>{mk('circle',{cx:180,cy:40,r:32,class:'dg-fill'},g);T(g,180,36,'货币资本','t');T(g,180,52,'G','s');});
+  node(svg,'p','room',g=>{mk('circle',{cx:268,cy:168,r:32,class:'dg-fill'},g);T(g,268,164,'生产资本','t');T(g,268,180,'P','s');});
+  node(svg,'w','room2',g=>{mk('circle',{cx:92,cy:168,r:32,class:'dg-fill'},g);T(g,92,164,'商品资本','t');T(g,92,180,'W′','s');});
+  T(svg,180,122,'并存 · 继起','t');
+  node(svg,'bx','',g=>{rectN(g,40,214,280,36,12);T(g,180,237,'空间上并存 · 时间上继起','t');});
+  node(svg,'hf','soil',g=>{rectN(g,40,258,280,44,12);T(g,180,276,'三种划分不要混','t');T(g,180,292,'不变/可变 · 职能 · 周转','s');});
 }
 function drawChain(svg,c){
   const ids=['m','k','r','o','u','pl','z'];
   ids.forEach((id,i)=>{
-    const y=12+i*52;
+    const y=6+i*38;
     node(svg,id,id==='z'?'ok':id==='m'?'soil':'',g=>{
-      rectN(g,36,y,288,44,12);
-      T(g,180,y+27,c.nodes[id].name,'t');
+      rectN(g,36,y,288,32,10);
+      T(g,180,y+21,c.nodes[id].name,'t');
     });
-    if(i<ids.length-1)arrow(svg,180,y+44,180,y+52);
+    if(i<ids.length-1)arrow(svg,180,y+32,180,y+38);
   });
 }
 function drawRoots(svg){
-  node(svg,'b','bad',g=>{rectN(g,30,18,300,70,14);T(g,180,46,'私人劳动 ⟷ 社会劳动','t');T(g,180,68,'商品经济的基本矛盾','s');});
-  node(svg,'l','room',g=>{rectN(g,16,130,156,80,12);T(g,94,162,'具体 ⟷ 抽象','t');T(g,94,184,'劳动二重性','s');});
-  node(svg,'v','ok',g=>{rectN(g,188,130,156,80,12);T(g,266,162,'使用价值 ⟷ 价值','t');T(g,266,184,'商品二因素','s');});
-  node(svg,'c','base',g=>{rectN(g,30,250,300,78,14);T(g,180,280,'资本主义基本矛盾','t');T(g,180,302,'生产社会化 vs 私人占有','s');});
-  arrow(svg,180,88,94,128);arrow(svg,180,88,266,128);
+  node(svg,'b','bad',g=>{rectN(g,30,8,300,52,14);T(g,180,30,'私人劳动 ⟷ 社会劳动','t');T(g,180,48,'商品经济的基本矛盾','s');});
+  node(svg,'l','room',g=>{rectN(g,16,84,156,64,12);T(g,94,110,'具体 ⟷ 抽象','t');T(g,94,130,'劳动二重性','s');});
+  node(svg,'v','ok',g=>{rectN(g,188,84,156,64,12);T(g,266,110,'使用价值 ⟷ 价值','t');T(g,266,130,'商品二因素','s');});
+  node(svg,'c','base',g=>{rectN(g,30,168,300,56,14);T(g,180,192,'资本主义基本矛盾','t');T(g,180,210,'生产社会化 vs 私人占有','s');});
+  arrow(svg,180,60,94,84);arrow(svg,180,60,266,84);
 }
 function drawMoney(svg,c){
   const ids=['jz','lt','zc','zf','sj'];
   ids.forEach((id,i)=>{
-    const y=16+i*68;
+    const y=6+i*50;
     node(svg,id,i<2?'ok':'',g=>{
-      rectN(g,28,y,304,58,12);
-      T(g,70,y+34,String(i+1),'t');
-      T(g,190,y+26,c.nodes[id].name,'t');
-      T(g,190,y+44,['标价','即时买卖','退出流通','延期付款','跨国结算'][i],'s');
+      rectN(g,28,y,304,44,12);
+      T(g,70,y+27,String(i+1),'t');
+      T(g,190,y+18,c.nodes[id].name,'t');
+      T(g,190,y+34,['标价','即时买卖','退出流通','延期付款','跨国结算'][i],'s');
     });
   });
 }
 function drawLaw(svg,c){
-  node(svg,'v','ok',g=>{rectN(g,90,12,180,50,12);T(g,180,42,'价值规律','t');});
-  [['a',78],['b',148],['c',218]].forEach(([id,y])=>{
-    node(svg,id,'ok',g=>{rectN(g,28,y,304,58,12);T(g,180,y+34,c.nodes[id].name,'t');});
+  node(svg,'v','ok',g=>{rectN(g,90,6,180,40,12);T(g,180,31,'价值规律','t');});
+  [['a',54],['b',104],['c',154]].forEach(([id,y])=>{
+    node(svg,id,'ok',g=>{rectN(g,28,y,304,44,12);T(g,180,y+27,c.nodes[id].name,'t');});
   });
   node(svg,'x','bad',g=>{
-    rectN(g,28,288,304,64,12);
-    T(g,180,314,'✗ 调节劳资利益再分配','t');
-    T(g,180,334,'这是错误选项','s');
-    mk('line',{x1:48,y1:320,x2:312,y2:320,class:'cross'},g);
+    rectN(g,28,206,304,52,12);
+    T(g,180,228,'✗ 调节劳资利益再分配','t');
+    T(g,180,246,'这是错误选项','s');
+    mk('line',{x1:48,y1:232,x2:312,y2:232,class:'cross'},g);
   });
 }
 function drawSurplus(svg){
-  node(svg,'ce','ok',g=>{rectN(g,16,20,156,120,14);T(g,94,58,'超额剩余价值','t');lines(g,94,82,['个别厂先改进','主观动机'],'s',18);});
-  node(svg,'xd','base',g=>{rectN(g,188,20,156,120,14);T(g,266,58,'相对剩余价值','t');lines(g,266,82,['全社会都跟上','客观结果'],'s',18);});
-  node(svg,'jd','room',g=>{rectN(g,16,164,156,80,12);T(g,94,196,'绝对剩余价值','t');T(g,94,218,'延长工作日','s');});
-  node(svg,'gz','soil',g=>{rectN(g,188,164,156,80,12);T(g,266,196,'工作日怎么切','t');T(g,266,218,'必要 | 剩余','s');});
-  mk('rect',{x:40,y:270,width:120,height:28,rx:6,class:'dg-fill'},svg);
-  mk('rect',{x:160,y:270,width:160,height:28,rx:6,fill:'var(--kb-base)',stroke:'var(--kb-base-s)'},svg);
-  T(svg,100,289,'必要劳动','s');T(svg,240,289,'剩余劳动','s');
-  T(svg,180,322,'相对：必要缩短，剩余变长','s');
+  node(svg,'ce','ok',g=>{rectN(g,16,8,156,88,14);T(g,94,40,'超额剩余价值','t');lines(g,94,60,['个别厂先改进','主观动机'],'s',16);});
+  node(svg,'xd','base',g=>{rectN(g,188,8,156,88,14);T(g,266,40,'相对剩余价值','t');lines(g,266,60,['全社会都跟上','客观结果'],'s',16);});
+  node(svg,'jd','room',g=>{rectN(g,16,108,156,60,12);T(g,94,134,'绝对剩余价值','t');T(g,94,154,'延长工作日','s');});
+  node(svg,'gz','soil',g=>{rectN(g,188,108,156,60,12);T(g,266,134,'工作日怎么切','t');T(g,266,154,'必要 | 剩余','s');});
+  mk('rect',{x:40,y:184,width:120,height:26,rx:6,class:'dg-fill'},svg);
+  mk('rect',{x:160,y:184,width:160,height:26,rx:6,fill:'var(--kb-base)',stroke:'var(--kb-base-s)'},svg);
+  T(svg,100,202,'必要劳动','s');T(svg,240,202,'剩余劳动','s');
+  T(svg,180,230,'相对：必要缩短，剩余变长','s');
 }
 function drawProd(svg){
-  node(svg,'lv','ok',g=>{rectN(g,90,16,180,56,12);T(g,180,48,'劳动生产率 ↑','t');});
-  node(svg,'sl','room',g=>{rectN(g,16,110,156,80,12);T(g,94,142,'商品数量 ↑','t');T(g,94,164,'成正比','s');});
-  node(svg,'dw','base',g=>{rectN(g,188,110,156,80,12);T(g,266,142,'单位价值 ↓','t');T(g,266,164,'成反比','s');});
-  node(svg,'zl','soil',g=>{rectN(g,50,230,260,70,14);T(g,180,260,'价值总量不变','t');T(g,180,282,'一小时劳动量没变','s');});
-  arrow(svg,180,72,94,108);arrow(svg,180,72,266,108);arrow(svg,180,190,180,228);
+  node(svg,'lv','ok',g=>{rectN(g,90,8,180,44,12);T(g,180,35,'劳动生产率 ↑','t');});
+  node(svg,'sl','room',g=>{rectN(g,16,72,156,60,12);T(g,94,98,'商品数量 ↑','t');T(g,94,118,'成正比','s');});
+  node(svg,'dw','base',g=>{rectN(g,188,72,156,60,12);T(g,266,98,'单位价值 ↓','t');T(g,266,118,'成反比','s');});
+  node(svg,'zl','soil',g=>{rectN(g,50,156,260,52,14);T(g,180,178,'价值总量不变','t');T(g,180,196,'一小时劳动量没变','s');});
+  arrow(svg,180,52,94,72);arrow(svg,180,52,266,72);arrow(svg,180,132,180,156);
 }
 function drawBakery(svg){
-  node(svg,'c','soil',g=>{rectN(g,16,20,156,100,14);T(g,94,58,'不变资本 c','t');T(g,94,82,'烤箱 · 面粉','s');T(g,94,102,'只转移价值','s');});
-  node(svg,'v','ok',g=>{rectN(g,188,20,156,100,14);T(g,266,58,'可变资本 v','t');T(g,266,82,'面包师傅','s');T(g,266,102,'创造剩余价值','s');});
-  node(svg,'org','base',g=>{rectN(g,40,150,280,80,14);T(g,180,182,'有机构成 c : v','t');T(g,180,206,'机器多了，比例就升高','s');});
-  node(svg,'sy','room2',g=>{rectN(g,40,256,280,70,14);T(g,180,286,'相对过剩人口','t');T(g,180,308,'不是人太多，是资本不需要','s');});
-  arrow(svg,180,230,180,254);
+  node(svg,'c','soil',g=>{rectN(g,16,8,156,76,14);T(g,94,36,'不变资本 c','t');T(g,94,54,'烤箱 · 面粉','s');T(g,94,70,'只转移价值','s');});
+  node(svg,'v','ok',g=>{rectN(g,188,8,156,76,14);T(g,266,36,'可变资本 v','t');T(g,266,54,'面包师傅','s');T(g,266,70,'创造剩余价值','s');});
+  node(svg,'org','base',g=>{rectN(g,40,100,280,60,14);T(g,180,126,'有机构成 c : v','t');T(g,180,146,'机器多了，比例就升高','s');});
+  node(svg,'sy','room2',g=>{rectN(g,40,176,280,52,14);T(g,180,198,'相对过剩人口','t');T(g,180,216,'不是人太多，是资本不需要','s');});
+  arrow(svg,180,160,180,176);
 }
 function drawAvg(svg){
-  [['纺织',70,90,'dg-bar'],['机械',150,150,'dg-bar2'],['电子',230,210,'dg-bar3']].forEach((d,i)=>{
-    mk('rect',{x:40+i*110,y:240-d[2],width:70,height:d[2],rx:8,class:d[3]},svg);
-    T(svg,75+i*110,258,d[0],'s');
+  [['纺织',70,72,'dg-bar'],['机械',150,112,'dg-bar2'],['电子',230,156,'dg-bar3']].forEach((d,i)=>{
+    mk('rect',{x:40+i*110,y:176-d[2],width:70,height:d[2],rx:8,class:d[3]},svg);
+    T(svg,75+i*110,194,d[0],'s');
   });
-  mk('line',{x1:30,y1:110,x2:330,y2:110,class:'arr'},svg);
-  T(svg,180,24,'平均利润率','s');
-  node(svg,'bm','',g=>{rectN(g,20,280,155,50,10);T(g,97,310,'利润率先不同','t');});
-  node(svg,'ld','room',g=>{rectN(g,185,280,155,50,10);T(g,262,310,'资本往高处流','t');});
-  node(svg,'pj','ok',g=>{rectN(g,20,340,155,50,10);T(g,97,370,'平均利润形成','t');});
-  node(svg,'ce','base',g=>{rectN(g,185,340,155,50,10);T(g,262,370,'超额利润仍在','t');});
+  mk('line',{x1:30,y1:78,x2:330,y2:78,class:'arr'},svg);
+  T(svg,180,16,'平均利润率','s');
+  node(svg,'bm','',g=>{rectN(g,20,210,155,40,10);T(g,97,235,'利润率先不同','t');});
+  node(svg,'ld','room',g=>{rectN(g,185,210,155,40,10);T(g,262,235,'资本往高处流','t');});
+  node(svg,'pj','ok',g=>{rectN(g,20,258,155,40,10);T(g,97,283,'平均利润形成','t');});
+  node(svg,'ce','base',g=>{rectN(g,185,258,155,40,10);T(g,262,283,'超额利润仍在','t');});
 }
 function drawCalc(svg,c){
   const ids=['inv','org','m','abs','rel'];
   ids.forEach((id,i)=>{
-    const y=14+i*68;
+    const y=6+i*50;
     node(svg,id,id==='m'?'ok':'',g=>{
-      rectN(g,24,y,312,58,12);
-      T(g,180,y+26,c.nodes[id].name,'t');
-      T(g,180,y+44,['本钱怎么拆','机器和工资之比','剥削程度','拉长工作日','缩短必要劳动'][i],'s');
+      rectN(g,24,y,312,44,12);
+      T(g,180,y+18,c.nodes[id].name,'t');
+      T(g,180,y+34,['本钱怎么拆','机器和工资之比','剥削程度','拉长工作日','缩短必要劳动'][i],'s');
     });
   });
 }
 
 const DRAW={house:drawHouse,split3:drawSplit3,nest:drawNest,fork:drawFork,books:drawBooks,compare:drawCompare,hub:drawHub,cycle:drawCycle,chain:drawChain,roots:drawRoots,money:drawMoney,law:drawLaw,surplus:drawSurplus,prod:drawProd,bakery:drawBakery,avg:drawAvg,calc:drawCalc};
-const VB={house:[360,448],split3:[360,390],nest:[360,298],fork:[360,370],books:[360,370],compare:[360,310],hub:[360,400],cycle:[360,420],chain:[360,380],roots:[360,350],money:[360,360],law:[360,370],surplus:[360,340],prod:[360,320],bakery:[360,346],avg:[360,406],calc:[360,360]};
+const VB={house:[420,302],split3:[360,256],nest:[360,262],fork:[360,252],books:[360,280],compare:[360,230],hub:[360,272],cycle:[360,312],chain:[360,276],roots:[360,234],money:[360,260],law:[360,266],surplus:[360,242],prod:[360,218],bakery:[360,238],avg:[360,308],calc:[360,260]};
 
 function renderSheet(card,id){
   const n=card.kind==='pairs'?null:card.nodes[id];
