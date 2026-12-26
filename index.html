@@ -640,7 +640,7 @@ header{padding-top:max(10px,calc(env(safe-area-inset-top) + 8px))!important;padd
   :root{--tlh:84px}
   .tl .lb[style*="top:78px"]{display:none}
 }
-/* ===== v10：模块化外壳 —— 左侧导航 + 今日 / 时空轴 / 刷题 / 时政 / 图解 / 复习 =====
+/* ===== v10：模块化外壳 —— 左侧导航 + 今日 / 时空轴 / 刷题 / 时政 / 图解 / 史纲小说 / 复习 =====
    layout: 一个模块一屏；先给摘要再给细节；金色只用于“当前/主操作”，绿/黄/红只表示掌握度与对错 */
 :root{--s1:#10141b;--s2:#161b24;--s3:#1c222d;--bd:#262d39;--ok:#3fbf8c;--warn:#e2b23f;--bad:#e5534b;--r:12px;--railw:68px}
 .eyebrow{font-size:11.5px;letter-spacing:.12em;color:var(--gold);font-weight:600}
@@ -670,7 +670,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   .app:not([data-view=map]) header,.app:not([data-view=map]) .tl,.app:not([data-view=map]) .hint{display:none!important}
   .app:not([data-view=map]) .lcard,.app:not([data-view=map]) .rcol,.app:not([data-view=map]) .thread,.app:not([data-view=map]) .map{visibility:hidden}
   .page{position:absolute;inset:0;z-index:9;background:var(--bg);overflow:auto;scrollbar-width:thin;scrollbar-color:#2a3140 transparent}
-  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz,.app[data-view=quiz] #pgQuiz{display:block}
+  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz,.app[data-view=quiz] #pgQuiz,.app[data-view=novel] #pgNovel{display:block}
   .app[data-view=kb] .kb{inset:14px 14px calc(14px + env(safe-area-inset-bottom)) 14px}
   /* 顶栏：控件按用途分组 */
   header{padding-bottom:12px}
@@ -716,7 +716,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .todo small{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
 .todo .go{font-size:13px;color:var(--gold2);white-space:nowrap}
 .todo .done .n{background:rgba(63,191,140,.14);color:var(--ok)}
-.mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mod{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border-radius:var(--r);background:var(--s1);border:1px solid var(--bd);min-height:150px}
 .mod:hover{border-color:var(--gold);background:var(--s2)}
 .mod svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -765,7 +765,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   .subseg button:last-child{border-right:0}
   .subseg button.on{background:rgba(217,168,69,.14);color:var(--gold2);font-weight:600}
   .page{display:none;margin-top:var(--hh);padding-bottom:calc(var(--tab) + var(--sb) + 10px)}
-  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz,.app[data-view=quiz] #pgQuiz{display:block}
+  .app[data-view=home] #pgHome,.app[data-view=study] #pgStudy,.app[data-view=sz] #pgSz,.app[data-view=quiz] #pgQuiz,.app[data-view=novel] #pgNovel{display:block}
   .home,.study{padding:16px 14px 24px;gap:18px}
   .hm-top h1{font-size:26px}
   .cd b{font-size:32px}
@@ -783,7 +783,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 }
 
 /* ===== 首页介绍 / 添加到桌面 / 考试日期 ===== */
-.mods{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mods{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hero{position:relative;border-radius:16px;padding:26px 28px;border:1px solid #3d3322;background:radial-gradient(120% 150% at 100% 0%,rgba(217,168,69,.2),transparent 55%),linear-gradient(160deg,#171c26,#10141b)}
 .hero h2{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.3;letter-spacing:.03em;margin:8px 0 10px;text-wrap:balance}
 .hero>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#c3cad3;max-width:680px}
@@ -1462,6 +1462,112 @@ svg.dg .cross{stroke:var(--kb-bad-s);stroke-width:2.2}
   .kb28-head h2{font-size:18px}
   svg.dg .t{font-size:12px}
   svg.dg .s{font-size:10px}
+}
+
+/* ===== v30：史纲小说 —— 四季二十集连载 + 考点高亮 + 白天/黑夜 ===== */
+html[data-theme=light]{
+  --nv-bg:#f3eee4;--nv-paper:#fffdf8;--nv-ink:#1d1914;--nv-dim:#6d645a;--nv-faint:#8a8074;
+  --nv-line:#e4d9c8;--nv-chip:#efe6d8;--nv-gold:#b45309;--nv-gold2:#c2410c;
+  --nv-hl:#9a3412;--nv-hl-bg:linear-gradient(180deg,rgba(251,191,36,.18),rgba(245,158,11,.38));
+  --nv-hl-line:rgba(180,83,9,.7);--nv-shadow:0 10px 28px rgba(80,58,28,.08);
+  --nv-ok:#047857;--nv-trap:#9b2c24;--nv-trap-bg:#fdecea;--nv-hook:#7c2d12;--nv-hook-bg:#fff4e8;
+}
+html[data-theme=dark],html:not([data-theme]){
+  --nv-bg:#10141b;--nv-paper:#171c25;--nv-ink:#eceff3;--nv-dim:#9aa2af;--nv-faint:#6f7784;
+  --nv-line:#2a3140;--nv-chip:#1b2230;--nv-gold:#e2b23f;--nv-gold2:#f1c766;
+  --nv-hl:#ffe2a0;--nv-hl-bg:linear-gradient(180deg,rgba(241,199,102,.08),rgba(241,199,102,.26));
+  --nv-hl-line:rgba(241,199,102,.75);--nv-shadow:0 10px 28px rgba(0,0,0,.28);
+  --nv-ok:#45c08e;--nv-trap:#f0a8a2;--nv-trap-bg:#2a1c1c;--nv-hook:#f1d79a;--nv-hook-bg:#1c1912;
+}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]){
+    --nv-bg:#f3eee4;--nv-paper:#fffdf8;--nv-ink:#1d1914;--nv-dim:#6d645a;--nv-faint:#8a8074;
+    --nv-line:#e4d9c8;--nv-chip:#efe6d8;--nv-gold:#b45309;--nv-gold2:#c2410c;
+    --nv-hl:#9a3412;--nv-hl-bg:linear-gradient(180deg,rgba(251,191,36,.18),rgba(245,158,11,.38));
+    --nv-hl-line:rgba(180,83,9,.7);--nv-shadow:0 10px 28px rgba(80,58,28,.08);
+    --nv-ok:#047857;--nv-trap:#9b2c24;--nv-trap-bg:#fdecea;--nv-hook:#7c2d12;--nv-hook-bg:#fff4e8;
+  }
+}
+html[data-theme=light] body[data-view=novel],
+html[data-theme=light] .app[data-view=novel]{background:var(--nv-bg);color:var(--nv-ink)}
+html[data-theme=light] body[data-view=novel] header{background:rgba(243,238,228,.94);border-bottom-color:var(--nv-line)}
+html[data-theme=light] body[data-view=novel] .vtitle{color:var(--nv-ink)}
+html[data-theme=light] body[data-view=novel] .hbtn{background:#fffaf2;border-color:var(--nv-line);color:#4a433c}
+html[data-theme=light] body[data-view=novel] .tabbar{background:rgba(243,238,228,.96);border-top-color:var(--nv-line)}
+html[data-theme=light] body[data-view=novel] .tabbar button{color:#7a7166}
+html[data-theme=light] body[data-view=novel] .tabbar button.on{color:#b45309}
+html[data-theme=light] body[data-view=novel] .rail{background:#efe8db;border-right-color:var(--nv-line)}
+html[data-theme=light] body[data-view=novel] .rail button{color:#6d645a}
+html[data-theme=light] body[data-view=novel] .rail button.on{background:rgba(180,83,9,.12);color:#b45309}
+html[data-theme=light] .app[data-view=novel] .page{background:var(--nv-bg)}
+.app[data-view=novel] #pgNovel{display:block}
+.nv{max-width:820px;margin:0 auto;padding:24px 22px 48px;color:var(--nv-ink)}
+.nv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.nv-top h1{font-family:var(--serif);font-size:32px;font-weight:900;letter-spacing:.04em;margin-top:6px}
+.nv-top .sub{font-size:13px;color:var(--nv-dim);margin-top:6px;font-variant-numeric:tabular-nums}
+.nv-theme{width:36px;height:36px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-ink);display:grid;place-items:center;font-size:16px}
+.nv-guide{margin:16px 0 14px;border:1px solid var(--nv-line);border-radius:14px;background:var(--nv-paper);box-shadow:var(--nv-shadow);overflow:hidden}
+.nv-guide summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:15px;font-weight:700}
+.nv-guide summary::-webkit-details-marker{display:none}
+.nv-guide summary::after{content:"▾";margin-left:auto;color:var(--nv-faint);font-weight:400}
+.nv-guide:not([open]) summary::after{content:"▸"}
+.nv-guide-b{padding:0 14px 14px;display:grid;gap:8px}
+.nv-g{padding:10px 12px;border-radius:10px;background:var(--nv-chip);font-size:13.5px;line-height:1.7;color:var(--nv-ink)}
+.nv-g b{display:block;margin-bottom:2px;color:var(--nv-gold)}
+.nv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.nv-tools button,.nv-font button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-dim);font-size:12.5px;white-space:nowrap}
+.nv-tools button.on,.nv-font button.on{border-color:var(--nv-gold);color:var(--nv-gold2);background:rgba(217,168,69,.12);font-weight:700}
+.nv-font{display:flex;border:1px solid var(--nv-line);border-radius:999px;overflow:hidden;background:var(--nv-paper)}
+.nv-font button{border:0;border-radius:0;border-right:1px solid var(--nv-line);height:34px}
+.nv-font button:last-child{border-right:0}
+.nv-seasons{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+.nv-seasons::-webkit-scrollbar{display:none}
+.nv-seasons button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-dim);font-size:13px}
+.nv-seasons button.on{border-color:var(--nv-gold);color:var(--nv-gold2);background:rgba(217,168,69,.12);font-weight:700}
+.nv-eps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nv-eps button{min-width:40px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-ink);font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+.nv-eps button.on{border-color:var(--nv-gold);color:var(--nv-gold2);background:rgba(217,168,69,.14);font-weight:700}
+.nv-eps button.done::after{content:"✓";position:absolute;top:-6px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--nv-ok);color:#fff;font-size:9px;line-height:14px}
+.nv-card{background:var(--nv-paper);border:1px solid var(--nv-line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--nv-shadow)}
+.nv-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--nv-dim)}
+.nv-meta .pill{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--nv-line);color:var(--nv-gold)}
+.nv-card h2{font-family:var(--serif);font-size:24px;line-height:1.4;margin:10px 0 14px;font-weight:900;text-wrap:balance}
+.nv-body{font-size:16.5px;line-height:1.95;color:var(--nv-ink)}
+.nv-body p{margin:0 0 12px}
+.nv.fs-s .nv-body{font-size:15px;line-height:1.9}
+.nv.fs-l .nv-body{font-size:18.5px;line-height:2}
+.nv .hl,.nv .novel-hl{font-weight:700;color:var(--nv-hl);background:var(--nv-hl-bg);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--nv-hl-line);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nv.hl-off .hl,.nv.hl-off .novel-hl{font-weight:inherit;color:inherit;background:none;box-shadow:none;padding:0}
+.nv.focus .nv-body p{color:color-mix(in srgb,var(--nv-ink) 22%,transparent)}
+.nv.focus .nv-body .hl,.nv.focus .nv-body .novel-hl{color:var(--nv-hl);opacity:1}
+.nv-lock,.nv-hook,.nv-end{margin-top:16px;padding:12px 14px;border-radius:12px}
+.nv-lock{background:var(--nv-chip);border:1px solid var(--nv-line)}
+.nv-lock h3,.nv-hook h3,.nv-end h3{font-size:14px;margin-bottom:8px;color:var(--nv-gold)}
+.nv-lock ul{padding-left:18px}
+.nv-lock li{font-size:14px;line-height:1.75;margin:4px 0}
+.nv-trap{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--nv-trap-bg);color:var(--nv-trap);font-size:13.5px;line-height:1.65}
+.nv-hook{background:var(--nv-hook-bg);border:1px solid var(--nv-line)}
+.nv-hook p,.nv-end p{font-size:14.5px;line-height:1.8;color:var(--nv-ink)}
+.nv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nv-act button{height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-ink);font-size:14px;font-weight:600}
+.nv-act button.pri{background:linear-gradient(135deg,#e6bb58,#c2932f);color:#0b0d12;border-color:transparent}
+.nv-err{padding:24px 8px;color:var(--nv-dim);text-align:center}
+@media (min-width:600px) and (min-height:501px){
+  .app[data-view=novel] #pgNovel{display:block}
+}
+@media (max-width:599px), (max-height:500px) and (max-width:1000px){
+  .app[data-view=novel] #pgNovel{display:block}
+  .nv{padding:14px 12px 28px}
+  .nv-top h1{font-size:26px}
+  .nv-card{padding:14px 13px 14px}
+  .nv-card h2{font-size:20px}
+  .nv-body{font-size:16px}
+  .nv-tools button,.nv-font button,.nv-seasons button,.nv-eps button{min-height:36px}
+  .tabbar button{font-size:10px;gap:2px;padding:4px 0 2px;white-space:nowrap;min-width:0;overflow:hidden}
+  .tabbar svg{width:20px;height:20px}
+}
+@media (min-width:600px) and (min-height:501px){
+  .rail button[data-v=novel]{font-size:10px;line-height:1.2;letter-spacing:0}
 }
 
 </style>
@@ -3302,6 +3408,7 @@ function applyTheme(){
   const meta=document.querySelector('meta[name=theme-color]');
   if(meta)meta.setAttribute('content',t==='light'?'#f3eee4':'#0b0d12');
   const b=$('kbTheme');if(b)b.textContent=t==='dark'?'☀':'☾';
+  const n=$('nvTheme');if(n)n.textContent=t==='dark'?'☀':'☾';
 }
 function cycleTheme(){
   const n=resolvedTheme()==='dark'?'light':'dark';
@@ -3676,8 +3783,8 @@ document.addEventListener('keydown',e=>{
     if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)kbStep(dx<0?1:-1);},{passive:true});
 })();
 
-const RAIL_HTML="<nav class=\"rail\" id=\"rail\" aria-label=\"模块导航\">\n  <div class=\"rail-logo\">政</div>\n  <button data-v=\"home\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11.5 12 4l8 7.5V20h-5v-5H9v5H4z\"/></svg>今日</button>\n  <button data-v=\"map\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>时空轴</button>\n  <button data-v=\"quiz\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5z\"/><path d=\"m8.5 9 1.5 1.5L13 8M8.5 15l1.5 1.5 3-2.5M15.5 9.5H17M15.5 15.5H17\"/></svg>刷题</button>\n  <button data-v=\"sz\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/></svg>时政</button>\n  <button data-v=\"kb\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"18\" cy=\"7\" r=\"3\"/><circle cx=\"12\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8.5 11 16M15.5 8.5 13 16M9 7h6\"/></svg>图解</button>\n  <button data-v=\"study\"><span class=\"badge\" id=\"railBadge\" data-n=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3a9 9 0 1 0 9 9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M17 3h4v4\"/></svg></span>复习</button>\n</nav>\n";
-const PAGES_HTML="    <div class=\"page\" id=\"pgHome\"><div class=\"home\" id=\"home\"></div></div>\n    <div class=\"page\" id=\"pgStudy\"><div class=\"study\" id=\"studyPg\"></div></div>\n    <div class=\"page\" id=\"pgSz\"><div class=\"sz\" id=\"szPg\"></div></div>\n    <div class=\"page\" id=\"pgQuiz\">\n      <div class=\"qz\" id=\"qz\" data-sub=\"do\">\n        <div class=\"qz-tabs\" id=\"qzTabs\">\n          <button data-s=\"dir\">目录</button><button data-s=\"do\" class=\"on\">做题</button><button data-s=\"card\">答题卡</button><button data-s=\"subj\">主观题</button><button data-s=\"wrong\">错题本<i id=\"qzWB\"></i></button>\n        </div>\n        <aside class=\"qz-dir\"><div class=\"pg-h\"><span class=\"eyebrow\">题库目录</span><b id=\"qzTotal\"></b></div><div id=\"qzDir\"></div><div class=\"qz-xfer\" id=\"qzXfer\"></div></aside>\n        <main class=\"qz-main\" id=\"qzMainCol\">\n          <div class=\"qz-head\"><div class=\"qz-ttl\"><span class=\"eyebrow\" id=\"qzGroup\"></span><h2 id=\"qzSet\"></h2></div>\n            <div class=\"qz-tools\"><select id=\"qzMode\" title=\"刷题范围\"><option value=\"all\">全部题目</option><option value=\"todo\">只刷未做</option><option value=\"wrong\">只刷错题</option></select><button id=\"qzR2Set\" class=\"r2b\" title=\"不清记录，重新作答本套已做过的题\">二刷本套</button><button id=\"qzReset\">重做本套</button><button id=\"qzR2End\" class=\"r2b\">结束二刷</button></div></div>\n          <div class=\"qz-prog\"><i id=\"qzBar\"></i></div>\n          <div class=\"qz-links\" id=\"qzLinks\"></div>\n          <div id=\"qzBox\"></div>\n          <div class=\"qz-act\" id=\"qzAct\"><button id=\"qzPrev\">上一题</button><button id=\"qzRes\" class=\"qz-res\" title=\"查看解析\"></button><button id=\"qzGo\" class=\"pri\">确认</button></div>\n          <div id=\"qzSubj\"></div>\n          <div id=\"qzWrong\"></div>\n        </main>\n        <aside class=\"qz-side\"><div class=\"pg-h\"><span class=\"eyebrow\">答题卡</span><b id=\"qzCardT\"></b></div>\n          <div class=\"qz-stat\"><div><b id=\"qsDone\">0</b><span>已做</span></div><div><b id=\"qsOk\">0</b><span>做对</span></div><div><b id=\"qsRate\">–</b><span>正确率</span></div></div>\n          <div class=\"qz-grid\" id=\"qzGrid\"></div>\n          <div class=\"qz-leg\"><span><i class=\"ok\"></i>做对</span><span><i class=\"no\"></i>做错</span><span><i class=\"cur\"></i>当前</span></div>\n          <p class=\"qz-kb\">键盘：1–4 / A–D 选项 · Enter / 空格 下一题 · ← → 翻题 · 按 <b>?</b> 看全部快捷键</p>\n        </aside>\n        <div class=\"qz-empty\" id=\"qzEmpty\"></div>\n      </div>\n    </div>\n";
+const RAIL_HTML="<nav class=\"rail\" id=\"rail\" aria-label=\"模块导航\">\n  <div class=\"rail-logo\">政</div>\n  <button data-v=\"home\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11.5 12 4l8 7.5V20h-5v-5H9v5H4z\"/></svg>今日</button>\n  <button data-v=\"map\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>时空轴</button>\n  <button data-v=\"quiz\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5z\"/><path d=\"m8.5 9 1.5 1.5L13 8M8.5 15l1.5 1.5 3-2.5M15.5 9.5H17M15.5 15.5H17\"/></svg>刷题</button>\n  <button data-v=\"sz\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/></svg>时政</button>\n  <button data-v=\"kb\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"18\" cy=\"7\" r=\"3\"/><circle cx=\"12\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8.5 11 16M15.5 8.5 13 16M9 7h6\"/></svg>图解</button>\n  <button data-v=\"novel\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z\"/><path d=\"M5 20a3 3 0 0 1 3-3h11\"/></svg>史纲小说</button>\n  <button data-v=\"study\"><span class=\"badge\" id=\"railBadge\" data-n=\"0\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3a9 9 0 1 0 9 9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M17 3h4v4\"/></svg></span>复习</button>\n</nav>\n";
+const PAGES_HTML="    <div class=\"page\" id=\"pgHome\"><div class=\"home\" id=\"home\"></div></div>\n    <div class=\"page\" id=\"pgStudy\"><div class=\"study\" id=\"studyPg\"></div></div>\n    <div class=\"page\" id=\"pgSz\"><div class=\"sz\" id=\"szPg\"></div></div>\n    <div class=\"page\" id=\"pgQuiz\">\n      <div class=\"qz\" id=\"qz\" data-sub=\"do\">\n        <div class=\"qz-tabs\" id=\"qzTabs\">\n          <button data-s=\"dir\">目录</button><button data-s=\"do\" class=\"on\">做题</button><button data-s=\"card\">答题卡</button><button data-s=\"subj\">主观题</button><button data-s=\"wrong\">错题本<i id=\"qzWB\"></i></button>\n        </div>\n        <aside class=\"qz-dir\"><div class=\"pg-h\"><span class=\"eyebrow\">题库目录</span><b id=\"qzTotal\"></b></div><div id=\"qzDir\"></div><div class=\"qz-xfer\" id=\"qzXfer\"></div></aside>\n        <main class=\"qz-main\" id=\"qzMainCol\">\n          <div class=\"qz-head\"><div class=\"qz-ttl\"><span class=\"eyebrow\" id=\"qzGroup\"></span><h2 id=\"qzSet\"></h2></div>\n            <div class=\"qz-tools\"><select id=\"qzMode\" title=\"刷题范围\"><option value=\"all\">全部题目</option><option value=\"todo\">只刷未做</option><option value=\"wrong\">只刷错题</option></select><button id=\"qzR2Set\" class=\"r2b\" title=\"不清记录，重新作答本套已做过的题\">二刷本套</button><button id=\"qzReset\">重做本套</button><button id=\"qzR2End\" class=\"r2b\">结束二刷</button></div></div>\n          <div class=\"qz-prog\"><i id=\"qzBar\"></i></div>\n          <div class=\"qz-links\" id=\"qzLinks\"></div>\n          <div id=\"qzBox\"></div>\n          <div class=\"qz-act\" id=\"qzAct\"><button id=\"qzPrev\">上一题</button><button id=\"qzRes\" class=\"qz-res\" title=\"查看解析\"></button><button id=\"qzGo\" class=\"pri\">确认</button></div>\n          <div id=\"qzSubj\"></div>\n          <div id=\"qzWrong\"></div>\n        </main>\n        <aside class=\"qz-side\"><div class=\"pg-h\"><span class=\"eyebrow\">答题卡</span><b id=\"qzCardT\"></b></div>\n          <div class=\"qz-stat\"><div><b id=\"qsDone\">0</b><span>已做</span></div><div><b id=\"qsOk\">0</b><span>做对</span></div><div><b id=\"qsRate\">–</b><span>正确率</span></div></div>\n          <div class=\"qz-grid\" id=\"qzGrid\"></div>\n          <div class=\"qz-leg\"><span><i class=\"ok\"></i>做对</span><span><i class=\"no\"></i>做错</span><span><i class=\"cur\"></i>当前</span></div>\n          <p class=\"qz-kb\">键盘：1–4 / A–D 选项 · Enter / 空格 下一题 · ← → 翻题 · 按 <b>?</b> 看全部快捷键</p>\n        </aside>\n        <div class=\"qz-empty\" id=\"qzEmpty\"></div>\n      </div>\n    </div>\n    <div class=\"page\" id=\"pgNovel\"><div class=\"nv\" id=\"nvPg\"></div></div>\n";
 /* =====================================================================
    刷题模块：内置题库 quiz-bank.json，也可导入本地题库（.html / .json / .js），作答与错题保存在本机
    ===================================================================== */
@@ -4274,7 +4381,7 @@ function setExam(c){
   document.addEventListener('click',e=>{if(!e.target.closest('.layers'))ly.classList.remove('open');});
   const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,R=$('rail');
   const path=v=>R.querySelector(`[data-v=${v}] svg`).innerHTML;
-  $('tabbar').innerHTML=[['home','今日'],['map','时空轴'],['quiz','刷题'],['sz','时政'],['kb','图解']].map(([v,n])=>`<button data-v="${v}">${ic(path(v))}${n}</button>`).join('')+`<button data-v="study"><span class="badge" id="tabBadge" data-n="0">${ic(path('study'))}</span>复习</button>`;
+  $('tabbar').innerHTML=[['home','今日'],['map','时空轴'],['quiz','刷题'],['sz','时政'],['kb','图解'],['novel','小说']].map(([v,n])=>`<button data-v="${v}">${ic(path(v))}${n}</button>`).join('')+`<button data-v="study"><span class="badge" id="tabBadge" data-n="0">${ic(path('study'))}</span>复习</button>`;
   R.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v)setView(b.dataset.v);});
   $('subseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v);});
   $('bGear').onclick=()=>setView($('app').dataset.view==='more'?'map':'more');
@@ -4291,12 +4398,12 @@ function setView(v){
   const nav=grp==='tl'?'map':v;
   document.querySelectorAll('#tabbar button,#rail button').forEach(b=>b.classList.toggle('on',b.dataset.v===nav));
   $('subseg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('vTitle').textContent={home:'今日',quiz:'刷题',sz:'时政',kb:'图解',study:'复习',more:'设置'}[v]||'';
+  $('vTitle').textContent={home:'今日',quiz:'刷题',sz:'时政',kb:'图解',novel:'史纲小说',study:'复习',more:'设置'}[v]||'';
   if(S.playing&&v!=='map')play(false);
   app.classList.toggle('kbon',v==='kb');
   if(v==='kb')openCard(kbCur?kbCur.id:CARDS[0].id);
   if(v==='thread'&&!S.thread)openThread(Object.keys(THREADS)[0]);
-  if(v==='home')renderHome();else if(v==='study')renderStudyPg();else if(v==='sz')SZC.render();else if(v==='quiz')QZ.show();
+  if(v==='home')renderHome();else if(v==='study')renderStudyPg();else if(v==='sz')SZC.render();else if(v==='quiz')QZ.show();else if(v==='novel')NOVEL.show();
   measure();window.scrollTo(0,0);
   if(v==='map')requestAnimationFrame(()=>{tlBuild();zooms.cn&&zooms.cn.apply(false);zooms.eu&&zooms.eu.apply(false);});
 }
@@ -4426,6 +4533,129 @@ const SZC=(()=>{
   function open(id){ui.cat='';ui.q='';ui.fav=false;render();const el=id&&$('szList').querySelector(`[data-id="${id}"]`);if(el)el.scrollIntoView({block:'start'});}
   return {render,bind,load,stats,open,revealAll(){$('szList').querySelectorAll('.kw.cz').forEach(b=>b.classList.add('show'));}};
 })();
+/* =====================================================================
+   史纲小说：novel.json 四季二十集。==考点== 渲染为高亮；进度保存在本机
+   ===================================================================== */
+const NOVEL=(()=>{
+  const KEY='kyNovel';
+  const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const hl=t=>esc(t).replace(/==(.+?)==/g,'<b class="hl novel-hl">$1</b>');
+  let data=null,src='',busy=false,bound=false;
+  const def=()=>({last:1,done:[],hl:true,focus:false,fs:'m',guide:true});
+  let st=def();
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')st={...def(),...o,done:Array.isArray(o.done)?o.done.map(Number).filter(n=>n>=1&&n<=20):[]};}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  const eps=()=>data&&Array.isArray(data.episodes)?data.episodes:[];
+  const byId=id=>eps().find(x=>x.id===id)||eps()[0];
+  const seasonOf=id=>{const e=byId(id);return e?e.season:1;};
+  function valid(d){
+    if(!d||!Array.isArray(d.episodes)||d.episodes.length<20)return null;
+    const episodes=d.episodes.filter(x=>x&&x.id&&x.title&&Array.isArray(x.paras)&&x.paras.length).map(x=>({
+      id:+x.id,season:+x.season||1,ep:+x.ep||+x.id,title:String(x.title),period:String(x.period||''),
+      minutes:+x.minutes||2,paras:x.paras.map(String),points:(x.points||[]).map(String),trap:String(x.trap||''),hook:String(x.hook||'')
+    }));
+    if(episodes.length<20)return null;
+    const seasons=Array.isArray(d.seasons)&&d.seasons.length?d.seasons:[{id:1,name:'第一季',title:'撞墙与破局',span:'1840–1921'},{id:2,name:'第二季',title:'绝境闯路',span:'1927–1949'},{id:3,name:'第三季',title:'筑基与大转身',span:'1949–2012'},{id:4,name:'第四季',title:'新时代答卷',span:'2012–至今'}];
+    return {title:d.title||'史纲小说',updatedAt:d.updatedAt||'',seasons,episodes};
+  }
+  function use(d,from){const v=valid(d);if(!v)return false;data=v;src=from;return true;}
+  (function boot(){
+    let cached=null;try{cached=JSON.parse(localStorage.getItem('kyNovelData')||'null');}catch(e){}
+    if(cached)use(cached,'cache');
+  })();
+  async function load(){
+    if(busy)return;busy=true;
+    try{
+      const ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl&&setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch('./novel.json',{cache:'no-cache',signal:ctl?ctl.signal:undefined});if(tm)clearTimeout(tm);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();if(!use(j,'net'))throw new Error('bad data');
+      try{localStorage.setItem('kyNovelData',JSON.stringify(j));}catch(e){}
+    }catch(e){
+      if(!data)src='fail';
+    }
+    busy=false;if($('app')&&$('app').dataset.view==='novel')render();
+  }
+  function mark(id){if(!st.done.includes(id))st.done.push(id);st.done.sort((a,b)=>a-b);save();}
+  function go(id,opt){
+    const n=Math.max(1,Math.min(20,id|0));
+    st.last=n;save();
+    if(opt&&opt.markPrev)mark(opt.markPrev);
+    render();
+    const pg=$('pgNovel');if(pg)pg.scrollTop=0;window.scrollTo(0,0);
+  }
+  function render(){
+    const box=$('nvPg');if(!box)return;
+    applyTheme();
+    const theme=resolvedTheme()==='dark'?'☀':'☾';
+    if(!data){
+      box.innerHTML=`<div class="nv-top"><div><p class="eyebrow">中国近现代史纲要 · 连载</p><h1>史纲小说</h1></div><button type="button" class="nv-theme" id="nvTheme" title="白天 / 黑夜">${theme}</button></div>
+        <p class="nv-err">${src==='fail'?'故事暂时加载失败，请检查网络后重试。':'正在载入二十集史纲小说…'}</p>`;
+      return;
+    }
+    const cur=byId(st.last)||data.episodes[0];
+    st.last=cur.id;
+    const season=seasonOf(cur.id);
+    const seasonEps=data.episodes.filter(x=>x.season===season);
+    const doneN=st.done.length;
+    const seasons=data.seasons.map(s=>`<button type="button" data-season="${s.id}" class="${s.id===season?'on':''}">${esc(s.name)}</button>`).join('');
+    const pills=seasonEps.map(x=>`<button type="button" data-ep="${x.id}" class="${x.id===cur.id?'on':''}${st.done.includes(x.id)?' done':''}" aria-label="第 ${x.id} 集">${String(x.ep).padStart(2,'0')}</button>`).join('');
+    const paras=cur.paras.map(p=>`<p>${hl(p)}</p>`).join('');
+    const points=(cur.points||[]).map(p=>`<li>${hl(p)}</li>`).join('');
+    const next=cur.id<20?data.episodes.find(x=>x.id===cur.id+1):null;
+    const hook=cur.id<20?`<section class="nv-hook"><h3>🎬 下集悬念钩子</h3><p>${hl(cur.hook)}</p>
+        <div class="nv-act"><button type="button" class="pri" data-next="${cur.id}">追下一集 →</button><button type="button" data-read="${cur.id}">标记已读</button></div></section>`
+      :`<section class="nv-end"><h3>全剧收束</h3><p>二十集已经把 1840 到新时代的主线串完。接下来请回到练习，把高亮考点落到题目和时空轴上。</p>
+        <div class="nv-act"><button type="button" class="pri" data-go="quiz">去刷题</button><button type="button" data-go="map">去时空轴</button><button type="button" data-read="20">标记已读</button></div></section>`;
+    box.className='nv'+(st.hl?'':' hl-off')+(st.focus?' focus':'')+(st.fs==='s'?' fs-s':st.fs==='l'?' fs-l':'');
+    box.innerHTML=`
+      <div class="nv-top"><div><p class="eyebrow">中国近现代史纲要 · 连载追更</p><h1>史纲小说</h1>
+        <p class="sub">已追 ${doneN} / 20 集 · 上次看到第 ${String(cur.id).padStart(2,'0')} 集</p></div>
+        <button type="button" class="nv-theme" id="nvTheme" title="白天 / 黑夜">${theme}</button></div>
+      <details class="nv-guide" id="nvGuide"${st.guide?' open':''}>
+        <summary>📖 备考阶段建议</summary>
+        <div class="nv-guide-b">
+          <div class="nv-g"><b>✅ 暑假前（3–7 月 · 最佳时期）</b>睡前或通勤花 5 分钟追 1–2 集，先把 1840 到新时代的大骨架一口气串通，后面听强化课、刷 1000 题才不会背成碎片。</div>
+          <div class="nv-g"><b>⚡ 暑假中后期（8–10 月 · 轻用串线）</b>不必通篇重读，打开「只看考点」快速过一遍高亮关键词，主力时间留给刷选择题和错题本。</div>
+          <div class="nv-g"><b>🚫 冲刺期（11–12 月 · 不建议长读）</b>考前不再看长故事，全力回归「时政」「刷题」与背诵冲刺。</div>
+        </div>
+      </details>
+      <div class="nv-tools" role="toolbar" aria-label="阅读工具">
+        <button type="button" data-tog="hl" class="${st.hl?'on':''}">✨ 重点提亮</button>
+        <button type="button" data-tog="focus" class="${st.focus?'on':''}">🎯 只看考点</button>
+        <div class="nv-font" role="group" aria-label="字号"><button type="button" data-fs="s" class="${st.fs==='s'?'on':''}">小</button><button type="button" data-fs="m" class="${st.fs==='m'?'on':''}">中</button><button type="button" data-fs="l" class="${st.fs==='l'?'on':''}">大</button></div>
+      </div>
+      <div class="nv-seasons" role="tablist" aria-label="季">${seasons}</div>
+      <div class="nv-eps" role="listbox" aria-label="选集">${pills}</div>
+      <article class="nv-card">
+        <div class="nv-meta"><span>${esc((data.seasons.find(s=>s.id===cur.season)||{}).name||'')} · 第 ${String(cur.ep).padStart(2,'0')} 集</span><span class="pill">约 ${cur.minutes} 分钟</span><span class="pill">${esc(cur.period)}</span>${st.done.includes(cur.id)?'<span class="pill">已读 ✓</span>':''}</div>
+        <h2>${esc(cur.title)}</h2>
+        <div class="nv-body">${paras}</div>
+        <section class="nv-lock"><h3>📌 本集 10 秒考点锁定</h3><ul>${points}</ul>${cur.trap?`<div class="nv-trap"><b>高频易错 · </b>${hl(cur.trap)}</div>`:''}</section>
+        ${hook}
+      </article>`;
+    const g=$('nvGuide');if(g)g.addEventListener('toggle',()=>{st.guide=g.open;save();});
+  }
+  function show(){render();if(!data)load();}
+  function bind(){
+    if(bound)return;bound=true;
+    const box=$('nvPg');if(!box)return;
+    box.addEventListener('click',e=>{
+      if(e.target.closest('#nvTheme')){cycleTheme();render();return;}
+      const tog=e.target.closest('[data-tog]');
+      if(tog){if(tog.dataset.tog==='hl')st.hl=!st.hl;if(tog.dataset.tog==='focus'){st.focus=!st.focus;if(st.focus)st.hl=true;}save();render();return;}
+      const fs=e.target.closest('[data-fs]');if(fs){st.fs=fs.dataset.fs;save();render();return;}
+      const se=e.target.closest('[data-season]');
+      if(se){const first=eps().find(x=>x.season===+se.dataset.season);if(first)go(first.id);return;}
+      const ep=e.target.closest('[data-ep]');if(ep){go(+ep.dataset.ep);return;}
+      const nx=e.target.closest('[data-next]');if(nx){const id=+nx.dataset.next;mark(id);go(id+1);toast('已记下进度，继续第 '+String(id+1).padStart(2,'0')+' 集');return;}
+      const rd=e.target.closest('[data-read]');if(rd){mark(+rd.dataset.read);render();toast('本集已标记为已读');return;}
+      const goBtn=e.target.closest('[data-go]');if(goBtn){mark(20);setView(goBtn.dataset.go);return;}
+    });
+  }
+  function stats(){return {n:20,done:st.done.length,last:st.last};}
+  return {show,bind,load,stats,go,render};
+})();
 function renderHome(){
   const days=Math.ceil((EXAM-Date.now())/DAY),due=dueList(),all=mastOf([...EVENTS,...CARDS]);
   const d=new Date(),wk='日一二三四五六'[d.getDay()];
@@ -4448,6 +4678,7 @@ function renderHome(){
     ['quiz','刷题',q.demo?'先用内置示例卷体验做题、错题本和二刷，也可以导入自己的题库。':'内置客观题库可直接刷，错题自动入本，支持二刷和重新做题，也可导入自己的题库。',q.has?`已做 ${q.done} / ${q.total} · 正确率 ${q.done?Math.round(q.ok/q.done*100)+'%':'–'}`:'题库加载中',q.total?q.done/q.total:0],
     ['sz','时政','2026 年国内外时政按会议、讲话、科技、外交分类，高频考点高亮，可挖空背诵，联网自动更新。',`${sz.n} 条 · 已掌握 ${sz.good}`,sz.n?sz.good/sz.n:0],
     ['kb','图解','马原、政经用动画讲清：资本循环、剩余价值、有机构成，可动手算。',`${CARDS.length} 张图解 · 已自测 ${kc.n-kc.none}`,(kc.n-kc.none)/kc.n],
+    ['novel','史纲小说','四季二十集把 1840 到新时代串成一条主线，考点高亮，适合暑假前追更。',`已追 ${NOVEL.stats().done} / 20 集`,NOVEL.stats().done/20],
     ['study','复习','间隔复习计划：到期提醒、薄弱点、收藏都在这里。',`到期 ${due.length} · 已掌握 ${all.good}`,all.good/all.n]];
   const cats=['史纲','毛中特','马原','时政'].map(c=>[c,mastOf(EVENTS.filter(e=>e.cats[0]===c))]).concat([['图解',kc]]);
   const weak=weakList(6);
@@ -4465,7 +4696,7 @@ function renderHome(){
    <div class="hm-top"><div><p class="eyebrow">考研 · 思想政治理论</p><h1>今天学什么</h1><p class="sub">${d.getMonth()+1} 月 ${d.getDate()} 日 周${wk} · 已自测 ${all.n-all.none} / ${all.n} 个知识点</p></div>
      <button class="cd" data-act="exam" title="点击修改考试日期" aria-label="考试倒计时，点击修改考试日期">${cd}</button></div>
    <section><div class="sec-h"><h2>今日待办</h2><span>从上往下做</span></div><div class="todo" id="hmTodo">${todo.join('')}</div></section>
-   <section><div class="sec-h"><h2>五个模块</h2><span>看懂 → 刷题 → 记住 → 复习</span></div><div class="mods">${mods.map(([v,n,p,s,r])=>`<button class="mod" data-go="${v}">${svg(v)}<b>${n}</b><p>${p}</p><span class="st">${s}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:var(--gold)"></i></div></button>`).join('')}</div></section>
+   <section><div class="sec-h"><h2>六个模块</h2><span>看懂 → 串线 → 刷题 → 记住 → 复习</span></div><div class="mods">${mods.map(([v,n,p,s,r])=>`<button class="mod" data-go="${v}">${svg(v)}<b>${n}</b><p>${p}</p><span class="st">${s}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:var(--gold)"></i></div></button>`).join('')}</div></section>
    <div class="two">
     <section class="panel"><div class="sec-h"><h2>掌握度</h2><span>来自你的自评</span></div>
       ${cats.map(([n,c])=>`<div class="mrow"><span>${n}</span>${mbar(c)}<em>${c.good} / ${c.n} 记住</em></div>`).join('')}
@@ -4506,6 +4737,7 @@ function pgAct(e){
   if(k==='review')$('bReview').click();else if(k==='new'){if(!isMobile())setView('map');$('bNew').click();if(isMobile())setView('card');}
   else if(k==='map')setView('map');
   else if(k==='sz')setView('sz');
+  else if(k==='novel')setView('novel');
   else if(k==='quiz')setView('quiz');else if(k==='wrong'){setView('quiz');QZ.load().then(ok=>ok&&QZ.setSub('wrong'));}
   else if(k==='card'){setView('kb');openCard(a.dataset.id);}
   else if(k==='thread'){setView(isMobile()?'thread':'map');openThread(S.thread||Object.keys(THREADS)[0]);}
@@ -4583,7 +4815,8 @@ function init(){
   setYear(byId[hid]?byId[hid].t:byId.e1840.t,true);
   $('thSel').innerHTML='<option value="">全部事件（不限专题）</option>'+Object.entries(THREADS).map(([k,T])=>`<option value="${k}">${T.t}</option>`).join('');
   if(hid.startsWith('th-')&&THREADS[hid.slice(3)])openThread(hid.slice(3));
-  setView(byId[hid]||hid.startsWith('th-')?'map':['quiz','kb','study','sz'].includes(hid)?hid:'home');
+  NOVEL.bind();NOVEL.load();
+  setView(byId[hid]||hid.startsWith('th-')?'map':['quiz','kb','study','sz','novel'].includes(hid)?hid:'home');
   QZ.bind();QZ.load().then(()=>v10Refresh()).catch(()=>{});
   SZC.bind();SZC.load();
   const base='https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/';
@@ -4772,6 +5005,14 @@ let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>
       if(kl==='t'){stop(e);$('szPg').querySelector(`[data-mode=${$('szPg').querySelector('[data-mode=cz]').classList.contains('on')?'hl':'cz'}]`).click();return;}
       if(k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp'){stop(e);const big=/Page/.test(k),d=(k==='ArrowDown'||k==='PageDown'?1:-1)*(big?innerHeight*0.85:120);
         ($('pgSz').scrollHeight>$('pgSz').clientHeight+1?$('pgSz'):document.scrollingElement).scrollBy({top:d,behavior:e.repeat?'auto':'smooth'});return;}
+      return;
+    }
+    /* 史纲小说 */
+    if(v==='novel'){
+      if(k==='ArrowRight'||k==='.'||k==='。'){stop(e);NOVEL.go((NOVEL.stats().last||1)+1);return;}
+      if(k==='ArrowLeft'||k===','||k==='，'){stop(e);NOVEL.go((NOVEL.stats().last||1)-1);return;}
+      if(k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp'){stop(e);const big=/Page/.test(k),d=(k==='ArrowDown'||k==='PageDown'?1:-1)*(big?innerHeight*0.85:120);
+        ($('pgNovel').scrollHeight>$('pgNovel').clientHeight+1?$('pgNovel'):document.scrollingElement).scrollBy({top:d,behavior:e.repeat?'auto':'smooth'});return;}
       return;
     }
     /* 图解 */
