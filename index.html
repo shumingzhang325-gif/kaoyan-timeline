@@ -1532,22 +1532,38 @@ html[data-theme=light] .app[data-view=novel] .page{background:var(--nv-bg)}
 .nv-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--nv-dim)}
 .nv-meta .pill{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--nv-line);color:var(--nv-gold)}
 .nv-card h2{font-family:var(--serif);font-size:24px;line-height:1.4;margin:10px 0 14px;font-weight:900;text-wrap:balance}
-.nv-body{font-size:16.5px;line-height:1.95;color:var(--nv-ink)}
-.nv-body p{margin:0 0 12px}
-.nv.fs-s .nv-body{font-size:15px;line-height:1.9}
-.nv.fs-l .nv-body{font-size:18.5px;line-height:2}
+.nv-body{font-size:16.5px;line-height:2.08;color:var(--nv-ink)}
+.nv-body p{margin:0 0 16px}
+.nv.fs-s .nv-body{font-size:15px;line-height:2}
+.nv.fs-l .nv-body{font-size:18.5px;line-height:2.15}
 .nv .hl,.nv .novel-hl{font-weight:700;color:var(--nv-hl);background:var(--nv-hl-bg);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--nv-hl-line);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .nv.hl-off .hl,.nv.hl-off .novel-hl{font-weight:inherit;color:inherit;background:none;box-shadow:none;padding:0}
 .nv.focus .nv-body p{color:color-mix(in srgb,var(--nv-ink) 22%,transparent)}
 .nv.focus .nv-body .hl,.nv.focus .nv-body .novel-hl{color:var(--nv-hl);opacity:1}
-.nv-lock,.nv-hook,.nv-end{margin-top:16px;padding:12px 14px;border-radius:12px}
-.nv-lock{background:var(--nv-chip);border:1px solid var(--nv-line)}
-.nv-lock h3,.nv-hook h3,.nv-end h3{font-size:14px;margin-bottom:8px;color:var(--nv-gold)}
-.nv-lock ul{padding-left:18px}
-.nv-lock li{font-size:14px;line-height:1.75;margin:4px 0}
+.nv-review,.nv-hook,.nv-end{margin-top:18px;padding:14px 14px 12px;border-radius:14px}
+.nv-review{background:var(--nv-chip);border:1px solid var(--nv-line)}
+.nv-review h3,.nv-hook h3,.nv-end h3{font-size:15px;margin-bottom:10px;color:var(--nv-gold);letter-spacing:.02em}
+.nv-chain{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#1c140c;color:#f6e7c1;box-shadow:inset 0 0 0 1px rgba(226,178,63,.28)}
+html[data-theme=dark] .nv-chain,html:not([data-theme]) .nv-chain{background:#0c1016;color:#f3ddb0;box-shadow:inset 0 0 0 1px rgba(241,199,102,.28)}
+@media (prefers-color-scheme: light){html:not([data-theme]) .nv-chain{background:#1c140c;color:#f6e7c1;box-shadow:inset 0 0 0 1px rgba(226,178,63,.28)}}
+.nv-chain b{font-size:12px;letter-spacing:.08em;color:#e6bb58}
+.nv-chain p{font-size:13.5px;line-height:1.7;color:inherit;word-break:break-word}
+.nv-vs{margin-top:12px}
+.nv-vs h4,.nv-points h4{font-size:13px;margin-bottom:8px;color:var(--nv-gold);font-weight:700}
+.nv-vs-grid{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:6px;align-items:stretch}
+.nv-vs-col{min-width:0;padding:10px 8px;border-radius:12px;border:1px solid var(--nv-line);background:var(--nv-paper)}
+.nv-vs-col.left{background:color-mix(in srgb,var(--nv-paper) 82%,#c2410c 8%)}
+.nv-vs-col.right{background:color-mix(in srgb,var(--nv-paper) 78%,#b45309 12%);border-color:color-mix(in srgb,var(--nv-gold) 45%,var(--nv-line))}
+.nv-vs-col b{display:block;font-size:12px;line-height:1.45;margin-bottom:6px;color:var(--nv-gold2);word-break:break-word}
+.nv-vs-col p{font-size:12.5px;line-height:1.65;color:var(--nv-ink);word-break:break-word}
+.nv-vs-mid{display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--nv-gold)}
+.nv-points{margin-top:12px}
+.nv-points ul{padding-left:18px}
+.nv-points li{font-size:14px;line-height:1.75;margin:4px 0}
 .nv-trap{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--nv-trap-bg);color:var(--nv-trap);font-size:13.5px;line-height:1.65}
 .nv-hook{background:var(--nv-hook-bg);border:1px solid var(--nv-line)}
 .nv-hook p,.nv-end p{font-size:14.5px;line-height:1.8;color:var(--nv-ink)}
+.nv-review .hl,.nv-hook .hl,.nv-end .hl,.nv-chain .hl{font-size:inherit}
 .nv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .nv-act button{height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--nv-line);background:var(--nv-paper);color:var(--nv-ink);font-size:14px;font-weight:600}
 .nv-act button.pri{background:linear-gradient(135deg,#e6bb58,#c2932f);color:#0b0d12;border-color:transparent}
@@ -1561,7 +1577,14 @@ html[data-theme=light] .app[data-view=novel] .page{background:var(--nv-bg)}
   .nv-top h1{font-size:26px}
   .nv-card{padding:14px 13px 14px}
   .nv-card h2{font-size:20px}
-  .nv-body{font-size:16px}
+  .nv-body{font-size:16px;line-height:2.05}
+  .nv-body p{margin:0 0 14px}
+  .nv-review,.nv-hook,.nv-end{padding:12px 10px 10px}
+  .nv-vs-grid{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:4px}
+  .nv-vs-col{padding:8px 7px}
+  .nv-vs-col b{font-size:11.5px}
+  .nv-vs-col p{font-size:12px;line-height:1.6}
+  .nv-chain p{font-size:13px}
   .nv-tools button,.nv-font button,.nv-seasons button,.nv-eps button{min-height:36px}
   .tabbar button{font-size:10px;gap:2px;padding:4px 0 2px;white-space:nowrap;min-width:0;overflow:hidden}
   .tabbar svg{width:20px;height:20px}
@@ -4552,7 +4575,8 @@ const NOVEL=(()=>{
     if(!d||!Array.isArray(d.episodes)||d.episodes.length<20)return null;
     const episodes=d.episodes.filter(x=>x&&x.id&&x.title&&Array.isArray(x.paras)&&x.paras.length).map(x=>({
       id:+x.id,season:+x.season||1,ep:+x.ep||+x.id,title:String(x.title),period:String(x.period||''),
-      minutes:+x.minutes||2,paras:x.paras.map(String),points:(x.points||[]).map(String),trap:String(x.trap||''),hook:String(x.hook||'')
+      minutes:+x.minutes||2,paras:x.paras.map(String),points:(x.points||[]).map(String),trap:String(x.trap||''),hook:String(x.hook||''),
+      chain:String(x.chain||''),vs:x.vs&&typeof x.vs==='object'?{title:String(x.vs.title||'高频混淆 VS'),leftLabel:String(x.vs.leftLabel||''),leftText:String(x.vs.leftText||''),rightLabel:String(x.vs.rightLabel||''),rightText:String(x.vs.rightText||'')}:null
     }));
     if(episodes.length<20)return null;
     const seasons=Array.isArray(d.seasons)&&d.seasons.length?d.seasons:[{id:1,name:'第一季',title:'撞墙与破局',span:'1840–1921'},{id:2,name:'第二季',title:'绝境闯路',span:'1927–1949'},{id:3,name:'第三季',title:'筑基与大转身',span:'1949–2012'},{id:4,name:'第四季',title:'新时代答卷',span:'2012–至今'}];
@@ -4603,7 +4627,18 @@ const NOVEL=(()=>{
     const paras=cur.paras.map(p=>`<p>${hl(p)}</p>`).join('');
     const points=(cur.points||[]).map(p=>`<li>${hl(p)}</li>`).join('');
     const next=cur.id<20?data.episodes.find(x=>x.id===cur.id+1):null;
-    const hook=cur.id<20?`<section class="nv-hook"><h3>🎬 下集悬念钩子</h3><p>${hl(cur.hook)}</p>
+    const vs=cur.vs?`<div class="nv-vs"><h4>${esc(cur.vs.title||'高频混淆 VS')}</h4>
+        <div class="nv-vs-grid">
+          <div class="nv-vs-col left"><b>${hl(cur.vs.leftLabel)}</b><p>${hl(cur.vs.leftText)}</p></div>
+          <div class="nv-vs-mid" aria-hidden="true">VS</div>
+          <div class="nv-vs-col right"><b>${hl(cur.vs.rightLabel)}</b><p>${hl(cur.vs.rightText)}</p></div>
+        </div></div>`:'';
+    const review=`<section class="nv-review"><h3>⚔️ 10 秒考场复盘</h3>
+        ${cur.chain?`<div class="nv-chain"><b>⚡ 主线串记</b><p>${hl(cur.chain)}</p></div>`:''}
+        ${vs}
+        <div class="nv-points"><h4>考点清单</h4><ul>${points}</ul>${cur.trap?`<div class="nv-trap"><b>高频易错 · </b>${hl(cur.trap)}</div>`:''}</div>
+      </section>`;
+    const hook=cur.id<20?`<section class="nv-hook"><h3>🎬 下集伏笔</h3><p>${hl(cur.hook)}</p>
         <div class="nv-act"><button type="button" class="pri" data-next="${cur.id}">追下一集 →</button><button type="button" data-read="${cur.id}">标记已读</button></div></section>`
       :`<section class="nv-end"><h3>全剧收束</h3><p>二十集已经把 1840 到新时代的主线串完。接下来请回到练习，把高亮考点落到题目和时空轴上。</p>
         <div class="nv-act"><button type="button" class="pri" data-go="quiz">去刷题</button><button type="button" data-go="map">去时空轴</button><button type="button" data-read="20">标记已读</button></div></section>`;
@@ -4631,7 +4666,7 @@ const NOVEL=(()=>{
         <div class="nv-meta"><span>${esc((data.seasons.find(s=>s.id===cur.season)||{}).name||'')} · 第 ${String(cur.ep).padStart(2,'0')} 集</span><span class="pill">约 ${cur.minutes} 分钟</span><span class="pill">${esc(cur.period)}</span>${st.done.includes(cur.id)?'<span class="pill">已读 ✓</span>':''}</div>
         <h2>${esc(cur.title)}</h2>
         <div class="nv-body">${paras}</div>
-        <section class="nv-lock"><h3>📌 本集 10 秒考点锁定</h3><ul>${points}</ul>${cur.trap?`<div class="nv-trap"><b>高频易错 · </b>${hl(cur.trap)}</div>`:''}</section>
+        ${review}
         ${hook}
       </article>`;
     const g=$('nvGuide');if(g)g.addEventListener('toggle',()=>{st.guide=g.open;save();});
